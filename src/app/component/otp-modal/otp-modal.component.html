@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>OTP Verification</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <ion-list>
+    <ion-item>
+      <ion-label position="floating">Enter OTP</ion-label>
+      <ion-input #otp type="number" name="otp"></ion-input>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" color="primary" type="button" (click)="verifyOTP(otp.value)">
+    <ion-icon name="checkmark-circle-outline"></ion-icon>&nbsp;DONE
+  </ion-button>
+</ion-content>

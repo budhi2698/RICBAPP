@@ -1,0 +1,42 @@
+.ion-toolbar {
+  --background: #428cff;
+  color: #fff;
+
+}
+.report-header{
+// --background: url('/assets/download.png');
+height: 59px;
+}
+ /* Adjust table layout for mobile */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-left: 5.54982pt;
+  }
+
+  th, td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+
+  /* Add styles for specific table cells as needed */
+  .s1 {
+    padding-top: 2pt;
+    padding-left: 2pt;
+    text-indent: 0pt;
+    text-align: left;
+  }
+
+  .s2 {
+    padding-top: 2pt;
+    padding-left: 2pt;
+    text-indent: 0pt;
+    text-align: left;
+  }
+
+  /* Add other styles for responsive layout as needed */
+  @media (max-width: 768px) {
+    table {
+      font-size: 12px;
+    }
+  }

@@ -1,0 +1,29 @@
+.no-shadow {
+  // box-shadow: none !important;
+  box-shadow: rgba(3, 102, 214, 0.3) 0px 0px 0px 3px;
+  border-radius: 20px;
+}
+
+ion-item {
+  --padding-start: 0;
+  --background-focused: transparent;
+  ion-label {
+    margin-top: 3px;
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  ion-input,
+  ion-textarea,
+  ion-select,
+  select,
+  input {
+    border: 1px solid #cbcbcb;
+    border-radius: 10px;
+    font-size: 13px;
+    --padding-start: 10px;
+  }
+}
+.error{
+  color: red;
+}

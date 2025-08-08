@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="back()">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>User Registration</ion-title>
+    <ion-progress-bar *ngIf="load" type="indeterminate" color="success"></ion-progress-bar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="registrationForm">
+    <ion-card class="no-shadow">
+      <ion-card-content>
+        <ion-grid>
+          <ion-row color="primary">
+            <ion-col>
+              <div>
+                <ion-item lines="none">
+                  <ion-label position="stacked">Name</ion-label>
+                  <ion-input formControlName="name" name="name" type="text" required></ion-input>
+                </ion-item>
+                <span *ngIf="!f['name'].valid && (f['name']?.dirty || f['name']?.touched)">
+                  <div class="error" *ngIf="f['name'].errors['required']">
+                    Please enter a username
+                  </div>
+                </span>
+                <ion-item lines="none" class="mt-3">
+                  <ion-label position="stacked">Password</ion-label>
+                  <ion-input formControlName="password" name="password" type="password" required></ion-input>
+                </ion-item>
+                <span *ngIf="!f['password'].valid && (f['password']?.dirty || f['password']?.touched)">
+                  <div class="error" *ngIf="f['password'].errors['required']">
+                    Please enter a password
+                  </div>
+                  <div class="error" *ngIf="f['password'].errors['minlength']">
+                    Password cannot be less then 8 digits
+                  </div>
+                  <div class="error" *ngIf="f['password'].errors['pattern']">
+                    Password must contain Upper and Lower case, Special Characters and Numbers
+                  </div>
+                </span>
+                <ion-item lines="none" class="mt-3">
+                  <ion-label position="stacked">Mobile Number</ion-label>
+                  <ion-input formControlName="mobileNo" name="mobileNo" type="text" required></ion-input>
+                </ion-item>
+                <span *ngIf="!f['mobileNo'].valid && (f['mobileNo']?.dirty || f['mobileNo']?.touched)">
+                  <div class="error" *ngIf="f['mobileNo'].errors['required']">
+                    Please enter your mobile number
+                  </div>
+                  <div class="error" *ngIf="f['mobileNo'].errors['minlength']">
+                    Mobile number cannot be less then 8 digits
+                  </div>
+                  <div class="error" *ngIf="f['mobileNo'].errors['maxlength']">
+                    Mobile number cannot be more then 8 digits
+                  </div>
+                  <div class="error" *ngIf="f['mobileNo'].errors['pattern']">
+                    Mobile number should be numbers
+                  </div>
+                </span>
+                <ion-item lines="none" class="mt-3">
+                  <ion-label position="stacked">Email</ion-label>
+                  <ion-input formControlName="email" name="email" type="email" required></ion-input>
+                </ion-item>
+                <span *ngIf="!f['email'].valid && (f['email']?.dirty || f['email']?.touched)">
+                  <div class="error" *ngIf="f['email'].errors['required']">
+                    Please enter your email address
+                  </div>
+                  <div class="error" *ngIf="f['email'].errors['email']">
+                    Please enter a valid email address
+                  </div>
+                </span>
+                <ion-item lines="none" class="mt-3">
+                  <ion-label position="stacked">Citizen/Passport Number</ion-label>
+                  <ion-input formControlName="cidNo" name="cidNo" type="text" required></ion-input>
+                </ion-item>
+                <span *ngIf="!f['cidNo'].valid && (f['cidNo']?.dirty || f['cidNo']?.touched)">
+                  <div class="error" *ngIf="f['cidNo'].errors['required']">
+                    Please enter your cid/passport number
+                  </div>
+                </span>
+                <ion-item lines="none" class="mt-3">
+                  <ion-label position="stacked">Send OTP Through</ion-label>
+                  <ion-select label-placement="stacked" formControlName="otp" name="otp" required>
+                    <ion-select-option value="email">E-mail</ion-select-option>
+                    <ion-select-option value="sms">SMS</ion-select-option>
+                  </ion-select>
+                </ion-item>
+              </div>
+              <div>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <ion-button size="medium" type="button" expand="block" [disabled]="registrationForm.invalid" (click)="sendOtp()">
+                        <ion-icon name="person-add-outline"></ion-icon>&nbsp;Register
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </form>
+</ion-content>

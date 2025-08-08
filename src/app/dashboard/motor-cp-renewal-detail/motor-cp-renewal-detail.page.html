@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="back()">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div *ngFor="let policy of policys">
+    <ion-card class="no-shadow">
+
+      <ion-list>
+        <ion-item lines="none" class="ion-text-center">
+          <ion-label *ngIf="policy.STATUS === 'Active' || policy.STATUS === 'Proposed'"  style="color:green">
+          <ion-chip color="success">
+            <ion-avatar item-start><img  src="../../../assets/images/active.png" alt=""></ion-avatar>
+            <ion-label>{{policy.STATUS | uppercase}}</ion-label>
+          </ion-chip>
+          </ion-label>
+          <ion-label *ngIf="policy.STATUS === 'Expired'" style="color:rgb(202, 31, 31)">
+            <ion-chip color="danger">
+              <ion-avatar item-start><img  src="../../../assets/images/inactive.jpg" alt=""></ion-avatar>
+              <ion-label>{{policy.STATUS | uppercase}}</ion-label>
+            </ion-chip>
+            </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-card-content style="padding: 0px; margin: 0px;">
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label class="ion-text-wrap">Policy Type</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.POLICYCODE}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Insured Name</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.ASSUREDNAME}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">CID</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.POL_CIVIL_ID}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Policy No</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.PREVIOUS_POLICY_NO}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Registration No</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.REG_NO}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Vehicle Type</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.VEHICLE_TYPE}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Sum Insured</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">Nu.{{policy.SUM_INSURED}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Inception Date</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.INCEPTION_DATE}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Expiry Date</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.EXPIRY_DATE}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Hypothecation</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{policy.HYPO}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Premium</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">Nu.{{policy.PREMIUM}}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+      <ion-row>
+        <ion-col>
+          <ion-button size="large" expand="block" (click)="confirmpayment()">
+            <ion-icon name="cash-outline"></ion-icon>
+            <div>&nbsp;Pay Now</div>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+  </div>
+
+</ion-content>

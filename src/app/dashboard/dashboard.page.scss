@@ -1,0 +1,343 @@
+.info-header{
+  --background:#3c7cfc;
+  color: #fff;
+}
+ion-toolbar {
+    --background: #428cff;
+    color: #fff;
+
+}
+
+
+.logo {
+    width: 30%;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.text {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.pics {
+    float: left;
+    font-size: 8px;
+    padding: 5px;
+    width: 90px;
+    text-align: center;
+}
+
+.buttoncolor {
+    background-color: #fff;
+    color: #ffffff;
+}
+
+.alignRight {
+    font-size: 11px;
+    float: right;
+}
+
+.button {
+    float: left;
+}
+
+.error {
+    background-color: red;
+}
+
+.pdmsicon {
+    margin: 0 2px;
+}
+
+.image-row p {
+    text-align: center;
+    font-size: 11px;
+    padding-top: 10px;
+    font-weight: bold;
+    -webkit-background-size: 100%;
+    -moz-background-size: cover;
+    background-size: cover;
+}
+
+ion-tabs {
+    ion-fab {
+        margin-bottom: env(safe-area-inset-bottom);
+
+        /* fix notch ios*/
+        ion-fab-button {
+            --box-shadow: none;
+            --background: #428cff;
+            --color: #fff;
+        }
+    }
+
+    ion-tab-bar {
+        --border: 0;
+        // --background: transparent;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &:after {
+            content: " ";
+            width: 100%;
+            bottom: 0;
+            background: var(--ion-color-light);
+            height: env(safe-area-inset-bottom);
+            position: absolute;
+        }
+
+        ion-tab-button {
+            --background: #428cff;
+            color: #fff;
+            max-width: 100%;
+        }
+
+        ion-tab-button.comments {
+            margin-right: 0px;
+            border-top-right-radius: 18px;
+        }
+
+        ion-tab-button.notifs {
+            margin-left: 0px;
+            border-top-left-radius: 18px;
+        }
+
+        svg {
+            width: 72px;
+            margin-top: 18px;
+
+            path {
+                fill: #428cff;
+            }
+        }
+    }
+}
+
+ion-col img {
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 16%;
+    color: #fff;
+    height: 60%;
+    // background: radial-gradient(#ff000000, #dd333369, #ff0000);
+}
+
+.my-custom-class {
+    --background: #000;
+}
+ion-text{
+  font-size: small;
+}
+ion-avatar{
+  height: 100px;
+  width: 100px;
+}
+
+
+.slider-img{
+  border-radius: 47px;
+  // height: 191px !important;
+  padding: 1px;
+}
+// .main {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 0.5em;
+//   /* Center alignment */
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   text-align: center;
+//   margin: 0 auto;
+// }
+
+// .up {
+//   display: flex;
+//   flex-direction: row;
+//   gap: 0.5em;
+// }
+
+// .down {
+//   display: flex;
+//   flex-direction: row;
+//   gap: 0.5em;
+// }
+
+// .card1 {
+//   width: 150px;
+//   height: 150px;
+//   outline: none;
+//   border: none;
+//   background: white;
+//   border-radius: 90px 5px 5px 5px;
+//   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+//   transition: .2s ease-in-out;
+// }
+
+// .instagram {
+//   margin-top: 1.5em;
+//   margin-left: 1.2em;
+//   fill: #cc39a4;
+// }
+
+// .card2 {
+//   width: 150px;
+//   height: 150px;
+//   outline: none;
+//   border: none;
+//   background: white;
+//   border-radius: 5px 90px 5px 5px;
+//   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+//   transition: .2s ease-in-out;
+// }
+
+// .twitter {
+//   margin-top: 1.5em;
+//   margin-left: -.9em;
+//   fill: #03A9F4;
+// }
+
+// .card3 {
+//   width: 150px;
+//   height: 150px;
+//   outline: none;
+//   border: none;
+//   background: white;
+//   border-radius: 5px 5px 5px 90px;
+//   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+//   transition: .2s ease-in-out;
+// }
+
+// .github {
+//   margin-top: -.6em;
+//   margin-left: 1.2em;
+// }
+
+// .card4 {
+//   width: 150px;
+//   height: 150px;
+//   outline: none;
+//   border: none;
+//   background: white;
+//   border-radius: 5px 5px 90px 5px;
+//   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+//   transition: .2s ease-in-out;
+// }
+
+// .discord {
+//   margin-top: -.9em;
+//   margin-left: -1.2em;
+//   fill: #8c9eff;
+// }
+
+// .card1:hover {
+//   cursor: pointer;
+//   scale: 1.1;
+//   background-color: #cc39a4;
+// }
+
+// .card1:hover .instagram {
+//   fill: white;
+// }
+
+// .card2:hover {
+//   cursor: pointer;
+//   scale: 1.1;
+//   background-color: #03A9F4;
+// }
+
+// .card2:hover .twitter {
+//   fill: white;
+// }
+
+// .card3:hover {
+//   cursor: pointer;
+//   scale: 1.1;
+//   background-color: black;
+// }
+
+// .card3:hover .github {
+//   fill: white;
+// }
+
+// .card4:hover {
+//   cursor: pointer;
+//   scale: 1.1;
+//   background-color: #8c9eff;
+// }
+
+// .card4:hover .discord {
+//   fill: white;
+// }
+.phone {
+  border: 2px solid #eee;
+  border-radius: 2em;
+
+  position: relative;
+  padding-bottom: 170%;
+  height: 0;
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 40px 80px rgba(0,0,0,.15);
+}
+
+.nav--icons {
+  position: absolute;
+  bottom: 2em;
+  left: 1em;
+  right: 1em;
+  ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 0;
+    margin: 0;
+    li {
+      a {
+        font-family: sans-serif;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        color: black;
+        line-height: 1;
+        vertical-align: middle;
+
+        display: flex;
+        align-items: center;
+
+        border-radius: 3em;
+        padding: .75em 1.25em;
+        transition: .6s ease-in-out;
+
+        span {
+          display: inline-block;
+          overflow: hidden;
+          max-width: 0;
+          opacity: 0;
+          padding-left: .5em;
+          transform: translate3d(-.5em, 0, 0);
+          transition: opacity .6s, max-width .6s, transform .6s;
+          transition-timing-function: ease-in-out;
+        }
+        &:hover, &.is-active {
+          color: white;
+          background-color: black;
+          span {
+            opacity: 1;
+            max-width: 40px;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+      }
+    }
+  }
+}

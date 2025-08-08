@@ -1,0 +1,183 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button color="light" >
+
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="!emptyFlag" [fullscreen]="true">
+  <!-- <ion-content [fullscreen]="true"> -->
+  <div class="form-header" [hidden]="!policyTitle"><strong><ion-label>Choose your policy</ion-label></strong></div>
+  <div class="form-header" [hidden]="!creditTitle">Choose your loan account</div>
+
+  <ion-list *ngIf="loanReportFlag">
+    <div text-left>
+      <!-- <ion-item color="secondary" *ngFor="let policyNumber of policyNumbers" (click)="policyDetails(policyNumber.AGNO, 'loanReportPdf')"> -->
+        <ion-item class="loanFlag" color="primary" *ngFor="let policyNumber of policyNumbers" (click)="policyDetails(policyNumber.AGNO, 'loanReportPdf')">
+        <span> {{policyNumber.AGNO}} </span>
+        <!-- <span> P-23456 </span> -->
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-item>
+    </div>
+  </ion-list>
+
+  <ion-list *ngIf="gisReportFlag">
+    <div text-left>
+      <!-- <ion-item color="secondary" *ngFor="let policyNumber of policyNumbers" (click)="policyDetails(policyNumber.POLNO, 'gisReportPdf')"> -->
+        <ion-item class="loanFlag" color="primary"  *ngFor="let policyNumber of policyNumbers" (click)="policyDetails(policyNumber.POLNO, 'gisReportPdf')">
+        <span> {{policyNumber.GISNO}} </span>
+        <!-- <span> P-345678 </span> -->
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-item>
+    </div>
+  </ion-list>
+
+  <ion-list *ngIf="selfReportFlag">
+    <div text-left>
+      <!-- <ion-item color="secondary" *ngFor="let policyNumber of policyNumbers" > -->
+        <ion-item color="primary" *ngFor="let policyNumber of policyNumbers" (click)="getPDFreport(policyNumber.POL_NO,policyNumber.PRODUCT_CODE)">
+        <!-- <ion-button  color="secondary" size="medium" type="submit"  expand="block" (click)="getPDFreport(policyNumber.POL_NO,policyNumber.PRODUCT_CODE)"> -->
+          <ion-button  color="primary" size="medium" type="submit"  expand="block" >
+          <div> {{policyNumber.POL_NO}}  </div>
+          <!-- <div> P-87654 </div> -->
+        </ion-button>
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-item>
+    </div>
+  </ion-list>
+
+
+  <ion-list *ngIf="ppfReportFlag" lines="none">
+    <div *ngFor="let policyNumber of policyNumbers">
+      <!-- <div > -->
+      <ion-item>
+        <ion-label>
+          <h3>Citizen ID</h3>
+          <p>{{policyNumber.CITIZENID}}</p>
+          <!-- <p>11202005475</p> -->
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>
+          <h3>PF Number</h3>
+          <p>{{policyNumber.PFNUMBER}}</p>
+          <!-- <p>987659876</p> -->
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>
+          <h3>Employer Contribution</h3>
+          <p>{{policyNumber.ERCONTRIBUTION}}</p>
+          <!-- <p>Money</p> -->
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-label>
+          <h3>Employee Contribution</h3>
+          <p>{{policyNumber.EECONTRIBUTION}}</p>
+          <!-- <p>Working</p> -->
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <!-- <ion-button size="medium" block="expand" color="primary" (click)="policyDetails('', 'ppfReportPdf')">
+          <ion-icon name="eye-outline"></ion-icon>&nbsp;View
+        </ion-button> -->
+        <ion-chip slot="start" color="primary" (click)="policyDetails('', 'ppfReportPdf')"><ion-icon name="eye-outline"></ion-icon><p>View</p></ion-chip>
+      </ion-item>
+    </div>
+  </ion-list>
+
+  <!-- <ion-list *ngIf="pdfViewFlag">
+    <iframe [src]="pdfSrc" scrolling="yes" style="width:100%; height: 500px;" type="application/pdf"></iframe>
+  </ion-list> -->
+  <ion-list  *ngIf="LoanStatementData" id="print-wrapper">
+    <img src="../../../assets/SOA.png">
+    <div style="display: flex; justify-content: center;">
+      <p><strong>CREDIT DEPARTMENT</strong></p>
+    </div>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <th class="single-line boldText" colspan="2">STATEMENT OF LOAN ACCOUNT FOR THE PERIOD</th>
+          <th class="single-line boldText">REPORT GENERATION DATE</th>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="single-line borderNone boldText">LAN : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.LAN}}</span></td>
+            <td class="single-line borderNone boldText">SANCTION AMOUNT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.SANCTION_AMOUNT}}</span></td>
+            <td class="single-line borderNone boldText">TOP UP AMOUNT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOP_UP_AMOUNT}}</span></td>
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">CUSTOMER NAME : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.CUSTOMER_NAME}}</span></td>
+            <td class="single-line borderNone boldText">DISBURSEMENT DATE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.DISBURSEMENT_DATE}}</span></td>
+            <td class="single-line borderNone boldText">TOP UP DATE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOP_UP_DATE}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">PRODUCT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.PRODUCT}}</span></td>
+            <td class="single-line borderNone boldText">TERM(IN MONTHS) : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TERM_IN_MONTHS}}</span></td>
+            <td class="single-line borderNone boldText">RESCHEDULE DATE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.RESCHEDULE_DATE}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">BRANCH NAME : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.BRANCH_NAME}}</span></td>
+            <td class="single-line borderNone boldText">EXPIRY DATE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.EXPIRY_DATE}}</span></td>
+            <td class="single-line borderNone boldText">MORATORIUM PERIOD : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.MORATORIUM_PERIOD}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">MOBILE NUMBER : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.MOBILE_NUMBER}}</span></td>
+            <td class="single-line borderNone boldText">SECURITY VALUE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.SECURITY_VALUE}}</span></td>
+            <td class="single-line borderNone boldText">TOTAL DISBURSED AMOUNT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOTAL_DISBURSED_AMOUNT}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">REG. EMAIL ID : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.MAIL_ID}}</span></td>
+            <td class="single-line borderNone boldText">INITIAL INTEREST RATE % : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.INITIAL_INTEREST_RATE}}</span></td>
+            <td class="single-line borderNone boldText">TOTAL REPAYMENT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOTAL_REPAYMENT}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">LOAN PURPOSE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.LOAN_PURPOSE}}</span></td>
+            <td class="single-line borderNone boldText">REVISED INTEREST RATE % : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.REVISED_INTERES_RATE}}</span></td>
+            <td class="single-line borderNone boldText">TOTAL PRINCIPAL PAID : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOTAL_PRINCIPAL_PAID}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">INSURANCE VALIDITY : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.INSURANCE_VALIDITY}}</span></td>
+            <td class="single-line borderNone boldText">INSTALLMENT AMOUNT : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.INSTALLMENT_AMOUNT}}</span></td>
+            <td class="single-line borderNone boldText">TOTAL INTEREST PAID : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOTAL_INTEREST_PAID}}</span></td>
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">REPAYMENT MODE : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.REPAYMENT_MODE}}</span></td>
+            <td class="single-line borderNone boldText">REPAYMENT FROM : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.REPAYABLE_FROM}}</span></td>
+            <td class="single-line borderNone boldText">TOTAL PENALTY PAID : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.TOTAL_PENALITY_PAID}}</span></td>
+
+          </tr>
+          <tr>
+            <td class="single-line borderNone boldText">MAILING ADDRESS : <span class="lightText">{{LoanStatementData?.LOAN_DETAILS.MAILING_ADDRESS}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+    <ion-button color="danger" fill="outline" (click)="generateCertificateWithTable(LoanStatementData)">
+      Download PDF
+    </ion-button>
+  </ion-list>
+
+</ion-content>
+
+<ion-content *ngIf="emptyFlag">
+  <div class="is-empty-state-content theme-light">
+    <h3>No Data Available</h3>
+    <img src="../../../assets/empty.png"/>
+  </div>
+</ion-content>

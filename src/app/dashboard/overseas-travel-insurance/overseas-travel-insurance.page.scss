@@ -1,0 +1,50 @@
+ion-item {
+  width: 100%;
+  justify-content: center;
+}
+#rounded {
+  width: 100%;
+  height: 50px;
+  -moz-border-radius: 50px;
+  -webkit-border-radius: 50px;
+  border-radius: 10px;
+  background-color: rgb(240, 236, 236);
+}
+
+.no-shadow {
+ box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+
+.custom-checkbox {
+  .item-cover {
+    width: 10%;
+  }
+}
+
+.m-label {
+  font-size: 20px;
+}
+.text-right{
+  font-size: 14px;
+}
+
+ion-item {
+  --padding-start: 0;
+  --background-focused: transparent;
+  ion-label {
+    margin-top: 3px;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  ion-input,
+  ion-textarea,
+  ion-select,
+  select,
+  input {
+    border: 1px solid #cbcbcb;
+    border-radius: 10px;
+    font-size: 13px;
+    --padding-start: 10px;
+  }
+}

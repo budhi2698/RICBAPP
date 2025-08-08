@@ -1,0 +1,239 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button style="color: #fff;"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>My RICB</ion-title>
+    <ion-buttons  slot="end">
+      <ion-button  (click)="openPopover($event)"><ion-icon
+          name="ellipsis-vertical-outline" style="color: #ffffff !important;"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <swiper-container  (slidechange)="swiperSlideChanged($event)"  [loop]="true" effect="flip" [pagination]="true">
+    <swiper-slide>
+        <img class="slider-img" src="https://apps.ricb.bt/san/add/4.jpg">
+    </swiper-slide>
+    <swiper-slide>
+        <img class="slider-img" src="https://apps.ricb.bt/san/add/4.jpg">
+    </swiper-slide>
+    <swiper-slide>
+        <img class="slider-img" src="https://apps.ricb.bt/san/add/4.jpg">
+    </swiper-slide>
+  </swiper-container>
+
+
+  <!-- <ion-item style="--background: linear-gradient(315deg, #2eaafa  0%, #bc04db 74%);"  class="info-header">
+    <ion-avatar slot="start">
+      <img alt="Silhouette of a person's head" src="/assets/images/logo3.png" />
+    </ion-avatar>
+    <ion-text>CHOOSE YOUR RELATIONSHIP WITH RICB</ion-text>
+  </ion-item> -->
+
+
+
+  <!-- <div class="main">
+    <div class="up">
+      <button class="card1">
+        <ion-col col-4 (click)="getCreditInvestment()">
+        <img class="pdmsicon" src="assets/images/creditinvestment.PNG" />
+        <p>LOAN REPAYMENT</p>
+      </ion-col>
+      </button>
+      <button class="card2">
+        <ion-col col-4 (click)="getLifeInsurance()">
+          <img class="pdmsicon" src="assets/images/lifeinsurance.PNG" />
+          <p>LIFE INSURANCE</p>
+        </ion-col>
+      </button>
+    </div>
+    <div class="down">
+      <button class="card3">
+        <ion-col col-4 (click)="getGeneralInsurance()">
+          <img class="pdmsicon" src="assets/images/generalinsurance.PNG" />
+          <p>GENERAL INSURANCE</p>
+        </ion-col>
+      </button>
+      <button class="card4">
+        <ion-col col-4 (click)="getAnnuityScheme()">
+          <img class="pdmsicon" src="assets/images/fssd.PNG" />
+          <p>ANNUITY SCHEME</p>
+        </ion-col>
+      </button>
+    </div>
+  </div> -->
+
+
+
+
+
+
+  <ion-row class="image-row mt-3">
+    <ion-col col-4 (click)="getCreditInvestment()">
+      <img class="pdmsicon" src="assets/images/creditinvestment.PNG" />
+      <p>LOAN REPAYMENT</p>
+    </ion-col>
+    <ion-col col-4 (click)="getLifeInsurance()">
+      <img class="pdmsicon" src="assets/images/lifeinsurance.PNG" />
+      <p>LIFE INSURANCE</p>
+    </ion-col>
+    <ion-col col-4 (click)="getGeneralInsurance()">
+      <img class="pdmsicon" src="assets/images/generalinsurance.PNG" />
+      <p>GENERAL INSURANCE</p>
+    </ion-col>
+  </ion-row>
+
+  <ion-row class="image-row">
+    <ion-col col-4 (click)="getAnnuityScheme()">
+      <img class="pdmsicon" src="assets/images/fssd.PNG" />
+      <p>ANNUITY SCHEME</p>
+    </ion-col>
+    <ion-col col-4 (click)="payForOthers()">
+      <img class="pdmsicon" src="assets/images/payothers.PNG" />
+      <p>PAY FOR OTHERS</p>
+    </ion-col>
+    <ion-col col-4 (click)="getRuralLife()">
+      <img class="pdmsicon" src="assets/images/rli.png" />
+      <p>RURAL LIFE INSURANCE</p>
+    </ion-col>
+  </ion-row>
+  <ion-row class="image-row">
+    <ion-col col-4 (click)="claimtype()">
+      <img class="pdmsicon" src="assets/images/claim.png" />
+      <p>MOTOR CLAIM</p>
+    </ion-col>
+    <ion-col col-4 (click)="trackClaim()">
+      <img class="pdmsicon" src="assets/images/track.png" />
+      <p>TRACK MOTOR CLAIM</p>
+    </ion-col>
+    <ion-col col-4 (click)="getReports()">
+      <img class="pdmsicon" src="assets/images/report.PNG" />
+      <p>REPORT</p>
+    </ion-col>
+  </ion-row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- <ion-row class="image-row">
+    <ion-col col-4 (click)="claimtype()">
+      <img class="pdmsicon" src="/assets/images/fire.png" />
+      <p>Fire</p>
+    </ion-col>
+    <ion-col col-4 (click)="trackClaim()">
+      <img class="pdmsicon" src="https://cdn-icons-png.flaticon.com/512/2237/2237750.png" />
+      <p>Motor</p>
+    </ion-col>
+    <ion-col col-4 (click)="getReports()">
+      <img class="pdmsicon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK4r2W9JbkFEvTs2uk_9F_pWrYmqD6FZjlrQ&usqp=CAU" />
+      <p>Rural Housing</p>
+    </ion-col>
+  </ion-row> -->
+  <br><br>
+</ion-content>
+
+<ion-footer>
+  <!-- <div class="phone">
+
+    <nav class="nav nav--icons">
+      <ul>
+        <li>
+          <a href="#home">
+            <svg class="icon icon-home" viewBox="0 0 24 24" width="24" height="24">
+<path fill="currentColor" d="M21.6 8.2l-9-7c-0.4-0.3-0.9-0.3-1.2 0l-9 7c-0.3 0.2-0.4 0.5-0.4 0.8v11c0 1.7 1.3 3 3 3h14c1.7 0 3-1.3 3-3v-11c0-0.3-0.1-0.6-0.4-0.8zM14 21h-4v-8h4v8zM20 20c0 0.6-0.4 1-1 1h-3v-9c0-0.6-0.4-1-1-1h-6c-0.6 0-1 0.4-1 1v9h-3c-0.6 0-1-0.4-1-1v-10.5l8-6.2 8 6.2v10.5z"></path>
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#news">
+            <svg class="icon icon-news" viewBox="0 0 24 24" width="24" height="24">
+<path fill="currentColor" d="M17 2h-10c-1.7 0-3 1.3-3 3v16c0 0.4 0.2 0.7 0.5 0.9s0.7 0.1 1-0.1l6.4-4.6 6.4 4.6c0.2 0.1 0.4 0.2 0.6 0.2s0.3 0 0.5-0.1c0.3-0.2 0.5-0.5 0.5-0.9v-16c0.1-1.7-1.2-3-2.9-3zM18 19.1l-5.4-3.9c-0.2-0.1-0.4-0.2-0.6-0.2s-0.4 0.1-0.6 0.2l-5.4 3.9v-14.1c0-0.6 0.4-1 1-1h10c0.6 0 1 0.4 1 1v14.1z"></path>
+            </svg>
+            <span>News</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile">
+            <svg class="icon icon-profile" viewBox="0 0 24 24" width="24" height="24">
+              <g fill="currentColor">
+                <path d="M16 14h-8c-2.8 0-5 2.2-5 5v2c0 0.6 0.4 1 1 1s1-0.4 1-1v-2c0-1.7 1.3-3 3-3h8c1.7 0 3 1.3 3 3v2c0 0.6 0.4 1 1 1s1-0.4 1-1v-2c0-2.8-2.2-5-5-5z"></path>
+<path d="M12 12c2.8 0 5-2.2 5-5s-2.2-5-5-5-5 2.2-5 5 2.2 5 5 5zM12 4c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3z"></path>
+              </g>
+            </svg>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="#search">
+            <svg class="icon icon-search" viewBox="0 0 24 24" width="24" height="24">
+<path fill="currentColor" d="M21.7 20.3l-3.7-3.7c1.2-1.5 2-3.5 2-5.6 0-5-4-9-9-9s-9 4-9 9c0 5 4 9 9 9 2.1 0 4.1-0.7 5.6-2l3.7 3.7c0.2 0.2 0.5 0.3 0.7 0.3s0.5-0.1 0.7-0.3c0.4-0.4 0.4-1 0-1.4zM4 11c0-3.9 3.1-7 7-7s7 3.1 7 7c0 1.9-0.8 3.7-2 4.9 0 0 0 0 0 0s0 0 0 0c-1.3 1.3-3 2-4.9 2-4 0.1-7.1-3-7.1-6.9z"></path>
+            </svg>
+            <span>Search</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div> -->
+
+
+
+
+
+  <ion-tabs>
+
+    <ion-fab vertical="bottom" horizontal="center" >
+      <ion-fab-button>
+        <ion-icon name="home-sharp"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-tab-bar slot="bottom">
+
+
+      <ion-tab-button routerLink="/aboutus">
+        <ion-icon style="height: 65%; width: 65%;" name="help-circle-sharp"></ion-icon>
+      </ion-tab-button>
+
+      <ion-tab-button class="comments">
+        <ion-icon style="height: 50%; width: 50%;" name="calendar-number-sharp"></ion-icon>
+      </ion-tab-button>
+
+      <svg height="50" viewBox="0 0 100 50" width="50">
+        <path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill="red" fill-rule="evenodd">
+        </path>
+      </svg>
+
+      <ion-tab-button class="notifs">
+        <ion-icon style="height: 50%; width: 50%;" name="notifications"></ion-icon>
+        <ion-badge style="background: #dd3333; color: #fff;"></ion-badge>
+      </ion-tab-button>
+
+      <ion-tab-button routerLink="/dashboard/profile">
+        <ion-icon style="height: 50%; width: 50%;" name="person"></ion-icon>
+      </ion-tab-button>
+
+
+    </ion-tab-bar>
+  </ion-tabs>
+</ion-footer>

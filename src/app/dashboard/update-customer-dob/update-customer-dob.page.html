@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="back()">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list >
+
+    <ion-item>
+      <ion-label position="floating" >Date of Birth</ion-label>
+      <ion-input  [(ngModel)]="dob"  name="dob" type="date" placeholder="Date/Month/Year"></ion-input>
+
+    </ion-item>
+  </ion-list>
+  <ion-list>
+    <ion-button size="medium" type="submit"  expand="block" (click)="updateDob()">
+      <!-- <ion-button size "medium" type="button" expand="block" [disabled]="regClaimsForm.invalid" (click)="claim()"> -->
+        <ion-icon name="checkmark-sharp"></ion-icon>UPDATE
+      </ion-button>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,911 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button>
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title style="width: auto;">Update Business Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <div class="flex justify-content-space-between ion-margin-top relative m-4">
+      <div class="absolute full-width line"></div>
+      <div class="flex flex-column justify-content-center full-width"
+        *ngFor="let slide of slides; let index = index; let first = first; let last = last;">
+        <span [ngClass]="{ 'align-self-end': last, 'align-self-center': (!first && !last) }"
+          class="flex flex-column align-items-center justify-content-center bold text-medium radius"
+          style="width: 30px; height: 30px;"
+          [style.background]="slide === currentSlide ? 'var(--ion-color-primary)':'var(--ion-color-light-shade)'"
+          [style.color]="slide === currentSlide ? 'var(--ion-color-light)':'var(--ion-color-dark)'"
+          [ngClass]="{ 'align-self-end': last, 'align-self-center': (!first && !last) }">
+          {{ index + 1 }}
+        </span>
+        <span [style.color]="slide === currentSlide ? 'var(--ion-color-primary)':'var(--ion-color-medium)'"
+          [ngClass]="{ 'align-self-end': last, 'align-self-center': (!first && !last) }"
+          class="flex text-medium bold ion-margin-vertical">
+          {{ slide }}
+        </span>
+      </div>
+    </div>
+
+    <ion-slides class="m-3" [options]="slidesOpts" (ionSlideDidChange)="onSlidesDidChange()"
+      (ionSlideWillChange)="onSlidesChanged()">
+      <ng-container *ngFor="let slide of slides">
+        <ion-slide>
+
+          <div class="full-width ion-text-start">
+
+            <form [formGroup]="billingForm" #billingFormRef="ngForm" novalidate *ngIf="slide === 'Personal '">
+
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Personal Details
+                </ion-label>
+              </ion-list-header>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Salutation <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select  [(ngModel)]="userData.salutation_id" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="127">Mr</ion-select-option>
+                      <ion-select-option value="128">Mrs</ion-select-option>
+                      <ion-select-option value="129">Miss</ion-select-option>
+                      <ion-select-option value="130">Dr</ion-select-option>
+                      <ion-select-option value="212">MASTER</ion-select-option>
+                      <ion-select-option value="4715">Ms</ion-select-option>
+                      <ion-select-option value="4750">Lyonpo</ion-select-option>
+                      <ion-select-option value="4751">Dasho</ion-select-option>
+                      <ion-select-option value="4715">Ms</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Customer Name <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.name" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Date Of Birth <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="date" [(ngModel)]="userData.dob" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Age<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="number" [(ngModel)]="userData.age" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Gender <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.gender_id" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="157">Male</ion-select-option>
+                      <ion-select-option value="158">Female</ion-select-option>
+                      <ion-select-option value="826">Transgender</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Nationality <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.nationality_id" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="3">Bhutanese</ion-select-option>
+                      <ion-select-option value="4">Non-Bhutanese(expatriates)</ion-select-option>
+                      <ion-select-option value="5">Non-Bhutanese(non-expatriates)</ion-select-option>
+                      <ion-select-option value="6">Bhutanese Resident</ion-select-option>
+                      <ion-select-option value="7">Bhutanese Non New CID</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">CID/WorkPermit <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.cid" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Marital Status <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.marital_status" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="Single">Single</ion-select-option>
+                      <ion-select-option value="Married">Married</ion-select-option>
+                      <ion-select-option value="Divorced">Divorced</ion-select-option>
+                      <ion-select-option value="widow">widow</ion-select-option>
+                      <ion-select-option value="Widower">Widower</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Mobile No. <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.mobile_no" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col class="mt-2">
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Alternative Mobile No.</ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.alternative_mobile_no" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Email Address <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="email" [(ngModel)]="userData.email_id" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col class="mt-2">
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Alternative Email </ion-label>
+                    <ion-input type="email" [(ngModel)]="userData.alternative_email" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Bank <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select  [(ngModel)]="userData.bankdetails['bank_id']" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="1010">Bank of Bhutan Limited</ion-select-option>
+                      <ion-select-option value="1020">Bhutan National Bank Limited</ion-select-option>
+                      <ion-select-option value="1030">Druk PNBL</ion-select-option>
+                      <ion-select-option value="1050">Bhutan Development Bank Ltd</ion-select-option>
+                      <ion-select-option value="1040">T Bank Ltd</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Bank Account No. <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="number" [(ngModel)]="userData.bankdetails['account_no']" [ngModelOptions]="{standalone:true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Occupation <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.occupation_id" [ngModelOptions]="{standalone:true}">
+                      <ion-select-option value="134">Parliamenterians</ion-select-option>
+                      <ion-select-option value="135">Civil Servant</ion-select-option>
+                      <ion-select-option value="136">Corporate Employee</ion-select-option>
+                      <ion-select-option value="137">Public Servant</ion-select-option>
+                      <ion-select-option value="138">Private Employee</ion-select-option>
+                      <ion-select-option value="253">Monk/Laymen/Nun</ion-select-option>
+                      <ion-select-option value="254">Student</ion-select-option>
+                      <ion-select-option value="255">Armed Forces</ion-select-option>
+                      <ion-select-option value="256">Farmer</ion-select-option>
+                      <ion-select-option value="257">Business</ion-select-option>
+                      <ion-select-option value="258">Diplomats</ion-select-option>
+                      <ion-select-option value="259">Home maker</ion-select-option>
+                      <ion-select-option value="260">Consultant</ion-select-option>
+                      <ion-select-option value="261">Pensioner</ion-select-option>
+                      <ion-select-option value="4749">Local Government Employee</ion-select-option>
+                      <ion-select-option value="4752">Judiciary</ion-select-option>
+                      <ion-select-option value="4753">NGO</ion-select-option>
+                      <ion-select-option value="4754">Auditors</ion-select-option>
+                      <ion-select-option value="4755">CSO</ion-select-option>
+                      <ion-select-option value="4756">Tourist Guides</ion-select-option>
+                      <ion-select-option value="4757">Academician</ion-select-option>
+                      <ion-select-option value="4758">Freelancer</ion-select-option>
+                      <ion-select-option value="4759">Sales Executives</ion-select-option>
+                      <ion-select-option value="4760">Contract Employee</ion-select-option>
+                      <ion-select-option value="4761">International Agency</ion-select-option>
+                      <ion-select-option value="4762">Autonomy Agency</ion-select-option>
+                      <ion-select-option value="262">others</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col class="mt-2">
+                  <ion-item lines="none">
+                    <ion-label position="stacked">TPN No </ion-label>
+                    <ion-input type="text" ></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Employee ID <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" ></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col class="mt-2">
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Telephone No</ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.telephone_no" [ngModelOptions]="{standalone:true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Family Details
+                </ion-label>
+              </ion-list-header>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Name <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.families['name']" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Relationship<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.families['relationship_id']" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="131">Father</ion-select-option>
+                      <ion-select-option value="132">Mother</ion-select-option>
+                      <ion-select-option value="133">Spouse</ion-select-option>
+                      <ion-select-option value="4723">Brother</ion-select-option>
+                      <ion-select-option value="818">Sister</ion-select-option>
+                      <ion-select-option value="4717">Son</ion-select-option>
+                      <ion-select-option value="4718">Daughter</ion-select-option>
+                      <ion-select-option value="4719">Grand Father</ion-select-option>
+                      <ion-select-option value="4720">Grand Mother</ion-select-option>
+                      <ion-select-option value="4721">Guardian</ion-select-option>
+                      <ion-select-option value="4722">Relative</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Nationality<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.families['nationality_id']" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="3">Bhutanese</ion-select-option>
+                      <ion-select-option value="4">Non-Bhutanese(expatriates)</ion-select-option>
+                      <ion-select-option value="5">Non-Bhutanese(non-expatriates)</ion-select-option>
+                      <ion-select-option value="6">Bhutanese Resident</ion-select-option>
+                      <ion-select-option value="7">Bhutanese Non New CID</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">CID <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.families['cid_no']" [ngModelOptions]="{standalone: true}" ></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Mobile Number <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.families['contact_no']" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+            </form>
+
+            <form [formGroup]="shippingForm" #shippingFormRef="ngForm" novalidate *ngIf="slide === 'Permanent'">
+
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Permanent Details
+                </ion-label>
+              </ion-list-header>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Thram Number <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.thram_no" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">House Number <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.house_no" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Household Number <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.household_no" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item class="item-select" lines="none">
+                    <ion-label position="stacked">Dzongkhag <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <select class="text-small" [(ngModel)]="userData.address_details['dzongkhag_id']" [ngModelOptions]="{standalone: true}">
+                      <option [value]="null" disabled selected>
+                        --Select--
+                      </option>
+                      <option *ngFor="let time of times" [value]="time">
+                        {{ time }}
+                      </option>
+                    </select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item class="item-select" lines="none">
+                    <ion-label position="stacked">Village <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <select class="text-small"  [(ngModel)]="userData.address_details['village_id']" [ngModelOptions]="{standalone: true}">
+                      <option [value]="null" disabled selected>
+                        --Select--
+                      </option>
+                      <option *ngFor="let time of times" [value]="time">
+                        {{ time }}
+                      </option>
+                    </select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Gewog <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" [(ngModel)]="userData.address_details['gewog_id']" [ngModelOptions]="{standalone: true}"></ion-input>
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Country <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-select [(ngModel)]="userData.address_details['country_id']" [ngModelOptions]="{standalone: true}">
+                      <ion-select-option value="1">Bhutan</ion-select-option>
+                      <ion-select-option value="2">India</ion-select-option>
+                      <ion-select-option value="211">Japan</ion-select-option>
+                      <ion-select-option value="221">Australia</ion-select-option>
+                      <ion-select-option value="4767">Bangladesh</ion-select-option>
+                      <ion-select-option value="4768">Nepal</ion-select-option>
+                      <ion-select-option value="4769">Pakistan</ion-select-option>
+                      <ion-select-option value="4770">Afghanistan</ion-select-option>
+                      <ion-select-option value="4771">Maldives</ion-select-option>
+                      <ion-select-option value="4772">Sri Lanka</ion-select-option>
+                      <ion-select-option value="4773">China</ion-select-option>
+                      <ion-select-option value="4774">Thailand</ion-select-option>
+                      <ion-select-option value="4775">Philippines</ion-select-option>
+                      <ion-select-option value="4776">Singapore</ion-select-option>
+                      <ion-select-option value="4777">Malaysia</ion-select-option>
+                      <ion-select-option value="4778">Myanmar</ion-select-option>
+                      <ion-select-option value="4779">Vietnam</ion-select-option>
+                      <ion-select-option value="4780">Taiwan</ion-select-option>
+                      <ion-select-option value="4781">Hong Kong</ion-select-option>
+                      <ion-select-option value="4782">Laos</ion-select-option>
+                      <ion-select-option value="4783">Cambodia</ion-select-option>
+                      <ion-select-option value="4784">Ireland</ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Official Details
+                </ion-label>
+              </ion-list-header>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Name of Organization <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" formControlName="address"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Department<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" formControlName="address"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Dzongkhag <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <input type="text" />
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item class="item-select" lines="none">
+                    <ion-label position="stacked">Village <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <select class="text-small">
+                      <option [value]="null" disabled selected>
+                        --Select--
+                      </option>
+                      <option *ngFor="let time of times" [value]="time">
+                        {{ time }}
+                      </option>
+                    </select>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny">
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Gewog <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text"></ion-input>
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Dhungkhag <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text"></ion-input>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+
+            <ion-row>
+              <ion-col>
+                <ion-item lines="none">
+                  <ion-label position="stacked">Country <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                  <ion-input type="text"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+
+            </form>
+
+            <div [hidden]="slide !== 'Residential'">
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Residential Address
+                </ion-label>
+              </ion-list-header>
+              <form [formGroup]="shippingForm" #shippingFormRef="ngForm" novalidate>
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Building Number <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <ion-input type="text" formControlName="address"></ion-input>
+                    </ion-item>
+                    <!-- <ion-text color="danger">
+                      <span class="text-tiny">
+                        Field required
+                      </span>
+                    </ion-text> -->
+                  </ion-col>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Flat Number<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <ion-input type="text" formControlName="address"></ion-input>
+                    </ion-item>
+                    <!-- <ion-text color="danger">
+                      <span class="text-tiny">
+                        Field required
+                      </span>
+                    </ion-text> -->
+                  </ion-col>
+
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Street Name <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <input type="tel" formControlName="phone" />
+                    </ion-item>
+                    <!-- <ion-text color="danger">
+                      <span class="text-tiny">
+                        Field required
+                      </span>
+                    </ion-text> -->
+                  </ion-col>
+                  <ion-col>
+                    <ion-item class="item-select" lines="none">
+                      <ion-label position="stacked">Locally <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <select class="text-small" formControlName="delivery_time">
+                        <option [value]="null" disabled selected>
+                          Select time
+                        </option>
+                        <option *ngFor="let time of times" [value]="time">
+                          {{ time }}
+                        </option>
+                      </select>
+                    </ion-item>
+                    <!-- <ion-text color="danger">
+                      <span class="text-tiny">
+                        Field required
+                      </span>
+                    </ion-text> -->
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Dzongkhag<small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <ion-input type="text" formControlName="message"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Gewog <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                      <ion-input type="text" formControlName="message"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Dhungkhag <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" formControlName="message"></ion-input>
+                  </ion-item>
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Country <small style="color: red; font-size: 21px;">&#42;</small></ion-label>
+                    <ion-input type="text" formControlName="message"></ion-input>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+                <!-- <div *ngIf="shippingForm.valid">
+                  <p class="text-medium bold ion-text-uppercase">
+                    Shipping details
+                  </p>
+                  <div class="divider"></div>
+
+                  <div *ngFor="let control of shippingForm.controls | keyvalue: originalOrder">
+                    <p class="text-medium margin-v-sm">
+                      <span class="bold">
+                        {{ control.key.replace('_', ' ') | titlecase }}:
+                      </span>
+                      {{ control.value.value || '--' }}
+                    </p>
+                  </div>
+                  <p class="text-medium margin-v-sm" *ngIf="imagePath">
+                    <span class="bold">
+                      Attachment:
+                    </span>
+                    <img class="img-thumb" [src]="imagePath">
+                  </p>
+                </div>
+
+                <div *ngIf="billingForm.valid">
+                  <div class="divider"></div>
+                  <p class="text-medium bold ion-text-uppercase">
+                    Billing details
+                  </p>
+                  <div class="divider"></div>
+                  <p class="text-medium margin-v-sm"
+                    *ngFor="let control of billingForm.controls | keyvalue: originalOrder">
+                    <span class="bold">
+                      {{ control.key.replace('_', ' ') | titlecase }}:
+                    </span>
+                    {{ control.value.value || '--' }}
+                  </p>
+                </div>
+
+                <div class="divider"></div>
+                <p class="text-medium bold ion-text-uppercase">
+                  Items
+                </p>
+                <div class="divider"></div>
+
+                <ion-list>
+                  <ion-item *ngFor="let item of order?.items">
+                    <ion-label>
+                      <h2 class="text-medium bold">{{ item.name }}</h2>
+                    </ion-label>
+                    <div>
+                      <span class="text-medium">{{ item.amount | currency}}</span>
+                    </div>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>
+                      <h2 class="text-medium bold">Subtotal</h2>
+                    </ion-label>
+                    <div>
+                      <span class="text-medium">{{ order?.subtotal | currency}}</span>
+                    </div>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>
+                      <h2 class="text-medium bold">Shipping & Handling</h2>
+                    </ion-label>
+                    <div>
+                      <span class="text-medium">{{ order?.shippingFee | currency}}</span>
+                    </div>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label>
+                      <h2 class="text-medium bold">Total</h2>
+                    </ion-label>
+                    <div>
+                      <span class="text-medium bold">{{ order?.total | currency}}</span>
+                    </div>
+                  </ion-item>
+                </ion-list> -->
+              </form>
+
+            </div>
+
+            <form [formGroup]="paymentForm" #paymentFormRef="ngForm" novalidate *ngIf="slide === 'Documents'">
+
+
+              <ion-list-header class="ion-no-padding" style="min-height: auto;">
+                <ion-label class="ion-text-center" color="primary">
+                  Documents To Be Submitted
+                </ion-label>
+              </ion-list-header>
+
+              <ion-row>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Recent Passport Size Photo</ion-label>
+                    <ion-input type="file" formControlName="number"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny"
+                     >
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+                <ion-col>
+                  <ion-item lines="none">
+                    <ion-label position="stacked">Proof Of Identity</ion-label>
+                    <ion-input type="file" formControlName="number"></ion-input>
+                  </ion-item>
+                  <!-- <ion-text color="danger">
+                    <span class="text-tiny"
+                     >
+                      Field required
+                    </span>
+                  </ion-text> -->
+                </ion-col>
+              </ion-row>
+
+
+              <div class="ion-text-center">
+                <ion-button type="button" style="width: 200px;" class="ion-margin-vertical" strong size="large"
+                  shape="round" color="primary" (click)="onSubmit()">
+                  Submit
+                </ion-button>
+              </div>
+
+              <div class="ion-text-center">
+                <ion-button type="button" style="width: 200px;" class="ion-margin-vertical" strong size="large"
+                  shape="round" color="light" (click)="onBackButtonTouched()">
+                  Back
+                </ion-button>
+              </div>
+
+            </form>
+
+          </div>
+
+        </ion-slide>
+
+      </ng-container>
+
+    </ion-slides>
+
+  </ion-card>
+
+</ion-content>
+<ion-footer>
+  <ion-toolbar color="light">
+    <div class="full-width flex align-items-center justify-content-space-between">
+      <ion-chip color="danger" [style.visibility]="(isBeginning || isEnd) ? 'hidden' : ''" (click)="onBackButtonTouched()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <ion-label>Back</ion-label>
+      </ion-chip>
+
+      <ion-chip color="primary" [style.visibility]="isEnd ? 'hidden' : ''" (click)="onNextButtonTouched()">
+        <ion-label>Next</ion-label>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-footer>

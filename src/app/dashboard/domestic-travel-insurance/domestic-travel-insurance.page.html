@@ -1,0 +1,366 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" (click)="clear()">
+      <ion-back-button color="light">
+
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"
+        ><ion-icon
+          style="color: white"
+          name="ellipsis-vertical-outline"
+        ></ion-icon
+      ></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <header style="padding: 2rem 1.5rem 3rem 1.5rem">
+    <nav>
+      <div class="info">
+        <h2 style="color: white; margin-top: 0%; margin-bottom: 14px">
+          <strong
+            >Domestic Travel Insurance. <br />
+            <p style="font-size: large">Lets Keep Ourself Safe.</p>
+          </strong>
+        </h2>
+        <div></div>
+        <ion-item
+          lines="none"
+          style="border-radius: 20px;
+          --background: linear-gradient(315deg, #36d1dc 0%, #5b86e5 74%);">
+          <ion-grid *ngFor="let item of detailsOfUser">
+            <ion-row style="margin-top: 10px">
+              <ion-icon
+                style="font-size: 30px"
+                color="light"
+                name="person"
+              ></ion-icon>
+              &nbsp; &nbsp;
+              <ion-label color="light"
+                ><strong>Name - {{item.name}}</strong></ion-label
+              >
+            </ion-row>
+            <br />
+            <ion-row>
+              <ion-icon
+                style="font-size: 30px"
+                color="light"
+                name="id-card-outline"
+              ></ion-icon
+              >&nbsp; &nbsp;
+              <ion-label color="light"
+                ><strong>CID - {{cid}}</strong></ion-label
+              >
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+      </div>
+      <div class="img" style="background-image: url(img/user.jpg)"></div>
+    </nav>
+  </header>
+  <main>
+    <ion-card no-padding style="border-radius: 30px">
+      <ion-card-header
+        color="primary"
+        style="padding: 10px; text-align: center"
+      >
+        <ion-card-title style="font-size: larger"
+          >Domestic Travel Insurance</ion-card-title
+        >
+      </ion-card-header>
+      <form class="form" [formGroup]="travelInformation">
+        <!-- <h3 class="title">&nbsp; Register</h3> -->
+        <label>
+          <span class="label"
+            >Vehicle No:<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          >
+        </label>
+        <div class="input-group my-group">
+          <select
+            id="lunch"
+            style="
+              max-width: 56px;
+              border-top-left-radius: 7px;
+              border-bottom-left-radius: 7px;
+              border: #d6d6d6 1px solid;
+              background: white;
+            "
+            formControlName="carrierNo"
+            [(ngModel)]="vehicleNoSelect"
+            required
+          >
+            <option value="BP-">BP-</option>
+            <option value="BT-">BT-</option>
+            <option value="BG-">BG-</option>
+            <option value="CD-">CD-</option>
+          </select>
+          <input
+            type="text"
+            class="vehicle form-control"
+            onkeyup="this.value = this.value.toUpperCase();"
+            id="input"
+            formControlName="carrierNo"
+            placeholder="2-AXXXX"
+            ngxMask="9-A9999"
+            required
+            maxlength="7"
+          />
+        </div>
+        <span id="error-msg" style="color: red"></span>
+        <label
+          ><span class="label"
+            >Vehicle Type :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <ion-select
+          formControlName="carrierType"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          placeholder="--Select--"
+          label="Outline select"
+          label-placement="floating"
+          fill="outline"
+          required
+        >
+          <ion-select-option value="B"
+            >Bus</ion-select-option
+          >
+          <ion-select-option value="C"
+            >Car</ion-select-option
+          >
+          <ion-select-option value="T"
+            >Taxi</ion-select-option
+          >
+          <ion-select-option value="R"
+            >Train</ion-select-option
+          >
+          <ion-select-option value="S">Ship</ion-select-option>
+        </ion-select>
+        <label
+          ><span class="label">
+            Start Date Of Journey :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <label>
+          <input
+            required
+            formControlName="startDate"
+            type="date"
+            class="input"
+            min="{{ today | date: 'yyyy-MM-dd' }}"
+            (change)="onStartDateChange()"
+          />
+        </label>
+        <label
+          ><span class="label"
+            >No of days :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <ion-select
+          formControlName="duration"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          placeholder="--Select--"
+          fill="outline"
+          (ionChange)="updateEndDate($event)"
+          [(ngModel)]="selectedDuration"
+          required
+        >
+          <ion-select-option value="0">1 day</ion-select-option>
+          <ion-select-option value="1">2 days</ion-select-option>
+        </ion-select>
+        <ion-text color="danger"
+          >Maximum duration for the domestic travel insurance is 48hrs
+          only.</ion-text
+        >
+        <label
+          ><span class="label"
+            >End Date Of Journey :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <label>
+          <input
+            required
+            formControlName="endDate"
+            placeholder=""
+            type="date"
+            class="input"
+            [readonly]="true"
+          />
+        </label>
+        <h5 class="mt-2" style="color: rgb(0, 102, 255); text-align: center">
+          <strong>Journey From</strong>
+        </h5>
+        <label
+          >Dzongkhag:<small style="color: red; font-size: 21px"
+            >&#42;</small
+          ></label
+        >
+        <ion-select
+          name="dzongkhagSelect"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          label="Outline select"
+          label-placement="floating"
+          placeholder="--Select--"
+          fill="outline"
+          [(ngModel)]="selectedDzongkhagOrigin"
+          [ngModelOptions]="{ standalone: true }"
+          (ionChange)="onDzongkhagChangeOrigin($event)"
+          required
+        >
+          <ion-select-option
+            *ngFor="let dzongkhag of OriginDzongkhag"
+            [value]="dzongkhag.DZONG_CODE"
+          >
+            {{dzongkhag.DZONG_NAME}}
+          </ion-select-option>
+        </ion-select>
+        <label
+          ><span class="label"
+            >Gewog:<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <ion-select
+          [(ngModel)]="JourneyFromGewog"
+          [ngModelOptions]="{ standalone: true }"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          label="Outline select"
+          label-placement="floating"
+          placeholder="--Select--"
+          fill="outline"
+          required
+        >
+          <ion-select-option
+            *ngFor="let gewog of OriginGewog"
+            value="{{gewog.GEWOG_CODE}}"
+            >{{gewog.GEWOG_NAME}}</ion-select-option
+          >
+        </ion-select>
+        <label class="mt-2"
+          ><span class="label"
+            >Exact Location :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <label>
+          <input
+            required
+            formControlName="originPlace"
+            placeholder=""
+            type="text"
+            class="input"
+          />
+        </label>
+        <h5 class="mt-2" style="color: rgb(0, 102, 255); text-align: center">
+          <strong>Journey To</strong>
+        </h5>
+        <label
+          ><span class="label"
+            >Dzongkhag:<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <ion-select
+          name="dzongkhagSelect"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          label="Outline select"
+          label-placement="floating"
+          placeholder="--Select--"
+          fill="outline"
+          [(ngModel)]="selectedDzongkhagDestination"
+          [ngModelOptions]="{ standalone: true }"
+          (ionChange)="onDzongkhagChangeDestination($event)"
+          required
+        >
+          <ion-select-option
+            *ngFor="let dzongkhag of DestinationDzongkhag"
+            [value]="dzongkhag.DZONG_CODE"
+          >
+            {{dzongkhag.DZONG_NAME}}
+          </ion-select-option>
+        </ion-select>
+        <label
+          ><span class="label"
+            >Gewog:<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <ion-select
+          [(ngModel)]="JourneyToGewog"
+          [ngModelOptions]="{ standalone: true }"
+          style="
+            border: 0.5px solid rgba(128, 128, 128, 0.705);
+            border-radius: 10px;
+            height: 40px;
+          "
+          label="Outline select"
+          label-placement="floating"
+          placeholder="--Select--"
+          fill="outline"
+          required
+        >
+          <ion-select-option
+            *ngFor="let gewog of DestinationGewog"
+            value="{{gewog.GEWOG_CODE}}"
+            >{{gewog.GEWOG_NAME}}</ion-select-option
+          >
+
+        </ion-select>
+        <label class="mt-2"
+          ><span class="label"
+            >Exact Location :<small style="color: red; font-size: 21px"
+              >&#42;</small
+            ></span
+          ></label
+        >
+        <label>
+          <input
+            required
+            formControlName="destination"
+            placeholder=""
+            type="text"
+            class="input"
+          />
+        </label>
+        <ion-button type="submit" (click)="onFormSubmit()" [disabled]="!travelInformation.valid || !JourneyToGewog || !selectedDzongkhagDestination || !JourneyFromGewog || !selectedDzongkhagOrigin || !selectedDuration || !vehicleNoSelect">Next</ion-button>
+      </form>
+    </ion-card>
+  </main>
+</ion-content>

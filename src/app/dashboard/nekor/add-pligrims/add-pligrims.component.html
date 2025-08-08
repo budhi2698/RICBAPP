@@ -1,0 +1,233 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button color="light" >
+
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Pilgrims</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <button id="open-modal" expand="block" class="continue-application mb-3 mt-3">
+    <div>
+        <div class="pencil"></div>
+        <div class="folder">
+            <div class="top">
+                <svg viewBox="0 0 24 27">
+                    <path d="M1,0 L23,0 C23.5522847,-1.01453063e-16 24,0.44771525 24,1 L24,8.17157288 C24,8.70200585 23.7892863,9.21071368 23.4142136,9.58578644 L20.5857864,12.4142136 C20.2107137,12.7892863 20,13.2979941 20,13.8284271 L20,26 C20,26.5522847 19.5522847,27 19,27 L1,27 C0.44771525,27 6.76353751e-17,26.5522847 0,26 L0,1 C-6.76353751e-17,0.44771525 0.44771525,1.01453063e-16 1,0 Z"></path>
+                </svg>
+            </div>
+            <div class="paper"></div>
+        </div>
+    </div>
+    Add Pilgrims Details
+</button>
+  <ion-card style="margin: 0pc;" class="shadow">
+
+
+
+      <!-- Model starts Here -->
+      <ion-modal #modal trigger="open-modal" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+        <ng-template>
+          <ion-header>
+            <ion-toolbar color="primary">
+              <ion-title>Add Pilgrims Details</ion-title>
+              <ion-buttons slot="end">
+                <ion-button (click)="modal.dismiss()">Close</ion-button>
+              </ion-buttons>
+            </ion-toolbar>
+          </ion-header>
+          <ion-content>
+              <ion-card>
+                <div class="contact-form">
+
+                  <form #f="ngForm" (ngSubmit)="confirm()">
+                    <ion-item lines="none" class="mb-3" style="border-radius: 17px;">
+                        <ion-label>Is Minor</ion-label>
+                        <ion-toggle (ionChange)="isMinorFunction($event)"></ion-toggle>
+                    </ion-item>
+
+                    <label for="name" *ngIf="isMinorOrNot">Name:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" *ngIf="isMinorOrNot" ngModel name="assigneeName" placeholder="Enter name" required>
+
+                    <label for="name" *ngIf="isMinorOrNot">CID:</label>
+                    <input type="text" *ngIf="isMinorOrNot" ngModel name="cid" placeholder="Enter CID">
+
+                    <label for="name" *ngIf="!isMinorOrNot">CID:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" *ngIf="!isMinorOrNot" ngModel name="cid" placeholder="Enter CID" required>
+
+                    <label for="email" *ngIf="!isMinorOrNot">Full Name:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" *ngIf="!isMinorOrNot" class="input" ngModel name="assuredName" placeholder="Enter full name" required>
+
+                    <label for="email">Gender:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <select type="text" class="input" ngModel name="gender" placeholder="Enter gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+
+                    <label for="email">Phone number:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="number" class="input" ngModel name="phoneNo" placeholder="Enter phone number" required>
+
+                    <label for="email">DOB:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="date" class="input" ngModel name="dob" placeholder="Enter DOB" max="{{ today | date: 'yyyy-MM-dd' }}" required>
+
+                    <label for="email">Address:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" class="input" placeholder="Enter phone Address" required>
+
+                    <label for="email">Nominee Name:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" class="input" placeholder="Enter nominee" required>
+
+                    <label for="email">Nominee CID:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <input type="text" class="input" ngModel name="nomineeCid" placeholder="Enter nominee CID" required>
+
+                    <label for="email">Relation:<small style="color: red; font-size: 21px;">&#42;</small></label>
+                    <select type="text" class="input" ngModel name="relation" placeholder="Enter relation" required>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="brother">Brother</option>
+                        <option value="sister">sister</option>
+                        <option value="others">others</option>
+                    </select>
+
+                   <!-- Button with disabled attribute based on form validity -->
+                    <ion-button type="submit" [disabled]="!f.form.valid || (isMinorOrNot && !f.form.valid)" (click)="modal.dismiss()">Submit</ion-button>
+                </form>
+
+
+                </div>
+              </ion-card>
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+      <!-- Model ends Here -->
+
+      <ion-item color="secondary">
+        <ion-label class="text-center" style="display: block;">
+          <strong style="font-size:20px">
+            Pilgrims Details
+          </strong>
+        </ion-label>
+      </ion-item>
+          <div *ngIf="valueEmptyOrNotToggle" class=" p-0 m-0 text-center">
+            <h6>No Pilgrims are Added !!</h6>
+          </div>
+          <div *ngFor="let passengerList of passengerList; let i = index">
+            <ion-list lines="none" style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; margin-bottom: 5px;">
+              <ion-item style="margin-top: -4px;" color="primary">
+                <ion-label class="ion-text-wrap" style="font-size: larger;" >Traveler {{i+1}}</ion-label>
+                <ion-icon (click)="edit(passengerList.cid, i)" id="open-edit" color="light" name="create-outline" slot="end"></ion-icon>
+
+                  <ion-icon (click)="removePassenger(i)" color="light" name="trash-outline" slot="end"></ion-icon>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px; font-weight: 600;">
+                <ion-label class="ion-text-wrap"   slot="start">CID :</ion-label>
+                <ion-label class="ion-text-wrap" class="text-right" style=" font-weight: 500;" >Full Name :</ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap"  slot="start"><strong>{{passengerList.cid}}</strong></ion-label>
+                <ion-label class="ion-text-wrap" class="text-right"><strong>{{passengerList.assuredName || passengerList.assigneeName}}</strong></ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap"  slot="start">Gender :</ion-label>
+                <ion-label class="ion-text-wrap" class="text-right" style=" font-weight: 500;">DOB :</ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap"  slot="start"><strong>{{passengerList.gender}}</strong></ion-label>
+                <ion-label class="ion-text-wrap" class="text-right"><strong>{{passengerList.dob}}</strong></ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap"  slot="start">Nominee CID :</ion-label>
+                <ion-label class="ion-text-wrap" class="text-right" style=" font-weight: 500;">Relation :</ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap"  slot="start"><strong>{{passengerList.nomineeCid}}</strong></ion-label>
+                <ion-label class="ion-text-wrap" class="text-right"><strong>{{passengerList.relation}}</strong></ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;">
+                <ion-label class="ion-text-wrap">Phone:</ion-label>
+                <ion-label class="ion-text-wrap" class="text-right" style=" font-weight: 500;">Premium:</ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: -17px;;">
+                <ion-label class="ion-text-wrap" slot="start"><strong></strong>{{passengerList.phoneNo}}</ion-label>
+                <ion-label class="ion-text-wrap" class="text-right"><strong>Nu.{{sumInsured}}</strong></ion-label>
+              </ion-item>
+              <ion-item style="margin-bottom: 0px;">
+                <ion-label class="ion-text-wrap">Sum Insured: <br>Nu.430,000</ion-label>
+              </ion-item>
+            </ion-list>
+          </div>
+
+      <div class="credit-card visa selectable mb-3">
+        <div class="credit-card-last4">
+            NU.{{amountToPay}}.00
+        </div>
+      </div>
+
+      <div *ngIf="!valueEmptyOrNotToggle">
+      <ion-button (click)="confirmPayment()" size="large" expand="block">
+      <ion-icon name="cash-outline"></ion-icon>
+      <div>&nbsp;Pay Now</div>
+      </ion-button>
+      </div>
+  </ion-card>
+
+  <ion-modal #modals trigger="open-edit" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Edit Traveler Details</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modals.dismiss()">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-card>
+          <div class="contact-form">
+
+            <form #f="ngForm" (ngSubmit)="confirm()">
+              <ion-item lines="none" class="mb-3" style="border-radius: 17px;">
+                <ion-label>Is Minor</ion-label>
+                <ion-toggle (ionChange)="isMinorFunction($event)"></ion-toggle>
+              </ion-item>
+              <label for="name" *ngIf="isMinorOrNot">assigneeName:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" *ngIf="isMinorOrNot" [(ngModel)]="editData.assigneeName" name="assigneeName" placeholder="Enter CID" required>
+              <label for="name" *ngIf="!isMinorOrNot">CID:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" *ngIf="!isMinorOrNot" [(ngModel)]="editData.cid" name="cid" placeholder="Enter CID">
+              <label for="email" *ngIf="!isMinorOrNot">Full Name:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" *ngIf="!isMinorOrNot" class="input" [(ngModel)]="editData.assuredName" name="assuredName" placeholder="Enter full name">
+              <label for="email">Gender:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <select type="text" class="input" [(ngModel)]="editData.gender" name="gender" placeholder="Enter gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <label for="email">Phone number:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="number" class="input" [(ngModel)]="editData.phoneNo" name="phoneNo" placeholder="Enter phone number">
+              <label for="email">DOB:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="date" class="input" [(ngModel)]="editData.dob" name="dob" placeholder="Enter DOB">
+              <label for="email">Address:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" class="input" placeholder="Enter phone Address">
+              <label for="email">Nominee Name:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" class="input" placeholder="Enter nominee">
+              <label for="email">Nominee CID:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <input type="text" class="input" [(ngModel)]="editData.nomineeCid" name="nomineeCid" placeholder="Enter nominee CID">
+              <label for="email">Relation:<small style="color: red; font-size: 21px;">&#42;</small></label>
+              <select type="text" class="input" [(ngModel)]="editData.relation" name="relation" placeholder="Enter relation">
+                <option value="father">Father</option>
+                <option value="mother">Mother</option>
+                <option value="brother">Brother</option>
+                <option value="sister">sister</option>
+                <option value="others">others</option>
+              </select>
+              <button type="submit" (click)="modals.dismiss()">Submit</button>
+            </form>
+          </div>
+        </ion-card>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

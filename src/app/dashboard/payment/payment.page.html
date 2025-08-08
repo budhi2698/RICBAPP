@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="back()">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Payment</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+
+  <form [formGroup]="paymentForm">
+    <ion-card style="box-shadow:rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;">
+    <div class="form-header">Select your bank and enter your account number below</div>
+
+      <ion-card-content>
+        <ion-grid>
+          <ion-row color="primary">
+            <ion-col>
+              <div>
+                <ion-item lines="none" class="mb-2">
+                  <ion-label position="stacked">Select Your Bank</ion-label>
+                  <ion-select formControlName="bank">
+                    <ion-select-option *ngFor="let bank of banks" value={{bank.value}}>
+                      {{bank.text}}
+                    </ion-select-option>
+                  </ion-select>
+                </ion-item>
+                <!-- <span *ngIf="!f.bank.valid && (f.bank?.dirty || f.bank?.touched)">
+                  <div class="error" *ngIf="f.bank.errors.required">
+                    Please select a bank
+                  </div>
+                </span> -->
+                <ion-item lines="none" class="mb-2">
+                  <ion-label position="stacked">Account Number</ion-label>
+                  <ion-input type="number" formControlName="accountNo"></ion-input>
+                </ion-item>
+                <!-- <span *ngIf="!f.accountNo.valid && (f.accountNo?.dirty || f.accountNo?.touched)">
+                  <div class="error" *ngIf="f.accountNo.errors.required">
+                    Please enter your bank account number
+                  </div>
+                </span> -->
+              </div>
+
+              <div>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <ion-button size="large" type="button" expand="block" [disabled]="paymentForm.invalid" (click)="onSubmit()">
+                        <ion-icon name="cash-outline"></ion-icon>
+                        <div>&nbsp;Make Payment</div>
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </form>
+
+</ion-content>

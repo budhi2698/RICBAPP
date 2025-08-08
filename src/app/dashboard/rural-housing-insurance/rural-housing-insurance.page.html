@@ -1,0 +1,409 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button color="light"> </ion-back-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"
+        ><ion-icon
+          style="color: white"
+          name="ellipsis-vertical-outline"
+        ></ion-icon
+      ></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- <ion-content>
+  <form class="form" #f="ngForm" (ngSubmit)="SearchRuralHousingCIDRegistered()">
+    <div class="container my-1">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <h1 class="mb-3" class="text-center" style="color: rgb(0, 119, 199);"><u>Rural Housing Insurance</u></h1>
+          <ion-card class="no-shadow">
+            <div class="row g-3" class="text-center">
+              <div class="col-md-6">
+                <label for="your-name" class="form-label" style="color:black"><strong>Enter Your CID No.</strong></label>
+                <div class="input-group mb-3">
+                  <input type="text" class="form-control" ngModel name="tourOperatorLicenseNo" aria-label="Recipient's username" aria-describedby="button-addon2">
+                  <button class="btn btn-outline-primary" type="button" id="button-addon2" type="submit" color="primary" [disabled]="!f.valid">
+                    <ion-icon name="search-outline"></ion-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ion-card>
+
+          <div *ngIf="ruralHousingCIDRegistered">
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title color="primary">Customer Details</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <ion-list>
+                  <ion-item>
+                    <ion-label slot="start">
+                      <strong>CID :</strong>
+                    </ion-label>
+                    <ion-label>11202005475</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label slot="start">
+                      <strong>Name :</strong>
+                    </ion-label>
+                    <ion-label>Amit Sharma</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label slot="start">
+                     <strong>Phone :</strong>
+                    </ion-label>
+                    <ion-label>17811482</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-card-content>
+              <ion-card-header>
+                <ion-card-title color="primary">Annual Premium & Subsidy Structure</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <ion-list lines="none">
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>House No :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">DA-123</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Dzongkhag :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Samtse</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Gewog :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Samtse</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Category :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Category-I</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Sum Insured :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Nu.23,000</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Insured's Share :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Nu.13,000.00</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Govt.Subsidy :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Nu.13,000.00</ion-label>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label class="ion-text-wrap" slot="start"><strong>Total :</strong></ion-label>
+                    <ion-label class="ion-text-wrap" class="text-right">Nu.13,000.00</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-card-content>
+            </ion-card>
+            <ion-button size="large" expand="block">
+              <ion-icon name="cash-outline"></ion-icon>
+              <div>&nbsp;Pay Now</div>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+</ion-content> -->
+
+<ion-content>
+  <header style="padding: 2rem 1.5rem 3rem 1.5rem">
+    <nav>
+      <div class="info">
+        <h2
+          style="color: rgb(255, 255, 255); margin-top: 0%; margin-bottom: 14px"
+        >
+          <strong
+            >Rural <br />
+            Housing Insurance.</strong
+          >
+        </h2>
+      </div>
+      <div class="img" style="background-image: url(img/user.jpg)"></div>
+    </nav>
+
+    <div class="radio-inputs">
+      <label>
+        <input class="radio-input" type="radio" name="engine" />
+        <span class="radio-tile" (click)="selfPayment()">
+          <span class="radio-icon">
+            <ion-icon style="font-size: 26px" name="person-outline"></ion-icon>
+          </span>
+          <span class="radio-label" style="font-size: 17px">Self</span>
+        </span>
+      </label>
+      <label>
+        <input checked="" class="radio-input" type="radio" name="engine" />
+        <span class="radio-tile" (click)="othersPayment()">
+          <span class="radio-icon">
+            <ion-icon style="font-size: 26px" name="people-outline"></ion-icon>
+          </span>
+          <span class="radio-label" style="font-size: 17px"
+            >Pay For Others</span
+          >
+        </span>
+      </label>
+    </div>
+
+    <div *ngIf="CIDSearchBoxToggle">
+      <form>
+        <label class="px-2" style="color: white">Enter Your CID (HoH) :</label>
+        <div id="search-wrapper">
+          <i class="search-icon fas fa-search"></i>
+          <input
+            style="background-color: white; color: black"
+            type="text"
+            [(ngModel)]="otherRHICID"
+            name="tourOperatorLicenseNo"
+            id="search"
+            placeholder="Enter Your CID"
+          />
+          <button
+            id="search-button"
+            (click)="SearchRuralHousingCIDRegistered()"
+          >
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main *ngIf="ruralHousingCIDRegistered">
+    <ion-card
+      style="
+        border-radius: 20px;
+        --background: linear-gradient(315deg, #36d1dc 0%, #5b86e5 74%);
+      "
+    >
+      <ion-item
+        lines="none"
+        style="
+          border-radius: 20px;
+          --background: linear-gradient(315deg, #36d1dc 0%, #5b86e5 74%);
+        "
+      >
+        <ion-grid>
+          <ion-row style="padding-top: 10px">
+            <ion-icon
+              style="font-size: 30px"
+              color="light"
+              name="id-card-outline"
+            ></ion-icon
+            >&nbsp; &nbsp;
+            <ion-label color="light"
+              ><strong
+                >CID - {{RuralHouseDetails[0]?.CITIZEN_ID}}</strong
+              ></ion-label
+            >
+          </ion-row>
+          <br />
+          <ion-row>
+            <ion-icon
+              style="font-size: 30px"
+              color="light"
+              name="person"
+            ></ion-icon>
+            &nbsp; &nbsp;
+            <ion-label color="light"
+              ><strong
+                >Name - {{RuralHouseDetails[0]?.HEAD_FAMILY_NAME}}</strong
+              ></ion-label
+            >
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+    </ion-card>
+
+    <ion-card>
+      <ion-accordion-group *ngFor="let RuralHouseDetails of RuralHouseDetails">
+        <ion-accordion value="first">
+          <ion-item slot="header">
+            <ion-label
+              ><strong>House No :</strong>
+              {{RuralHouseDetails.HOUSEHOLD_NO}}</ion-label
+            >
+          </ion-item>
+          <div slot="content">
+            <form class="form">
+              <!-- <h3 class="title">&nbsp; Register</h3> -->
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Dzongkhag :</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.DZONGKHAG}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Gewog :</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.GEWOG}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Village :</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.VILLAGE}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Category :</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.HOUSE_CATEGORY}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Sum Insured:</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.SUM_INSURED}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <label>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col>
+                      <span><strong>Premium:</strong></span>
+                    </ion-col>
+                    <ion-col>
+                      <span class="text-center"
+                        >{{RuralHouseDetails.PREMIUM}}</span
+                      >
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </label>
+
+              <!-- <button class="submit" (click)="openModal()" >Add Passenger</button> -->
+            </form>
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+    </ion-card>
+    <ion-card class="no-shadow">
+      <ion-card-content>
+        <!-- <p>If there are changes in total members, call 1818 or 17710245 before paying premium.</p> -->
+        <ion-grid>
+          <ion-row class="header" style="overflow-y: auto; overflow-x: auto">
+            <ion-col class="ion-text-bold col">House No.</ion-col>
+            <ion-col class="ion-text-bold col">Category</ion-col>
+            <ion-col class="ion-text-bold col">Sum Insured</ion-col>
+            <ion-col class="ion-text-bold col">Premium</ion-col>
+            <ion-col class="ion-text-bold col">Govt. Subsidy (NU.)</ion-col>
+            <ion-col class="ion-text-bold col">Insured's Share (NU.)</ion-col>
+          </ion-row>
+          <!-- <ion-row *ngFor="let member of members; let i=index" class="body"> -->
+          <ion-row
+            class="body"
+            *ngFor="let RuralHouseDetails of RuralHouseDetails"
+          >
+            <!-- <ion-col size="2"> {{i + 1}} </ion-col> -->
+            <ion-col class="col">{{RuralHouseDetails.HOUSEHOLD_NO}}</ion-col>
+            <ion-col class="col">{{RuralHouseDetails.HOUSE_CATEGORY}}</ion-col>
+            <ion-col class="col">{{RuralHouseDetails.SUM_INSURED}}</ion-col>
+            <!-- <ion-col> {{member.MEMBER_NAME}} </ion-col> -->
+            <ion-col class="col">{{RuralHouseDetails.PREMIUM}}</ion-col>
+            <ion-col class="col">{{RuralHouseDetails.SUBSIDY_PREM}}</ion-col>
+
+            <ion-col class="col">{{RuralHouseDetails.INSUREDS_SHARE}}</ion-col>
+            <!-- <ion-col> {{member.CITIZEN_ID}} </ion-col> -->
+          </ion-row>
+          <ion-row class="body">
+            <!-- <ion-col size="2"> {{i + 1}} </ion-col> -->
+            <ion-col size="9" class="ion-text-right col"
+              >Total Payable Amount</ion-col
+            >
+            <!-- <ion-col> {{member.MEMBER_NAME}} </ion-col> -->
+            <ion-col class="col"
+              >Nu.Nu.{{ totalInsuredShare | number:'1.0-2' }}</ion-col
+            >
+            <!-- <ion-col> {{member.CITIZEN_ID}} </ion-col> -->
+          </ion-row>
+        </ion-grid>
+        <!-- <p>If there are changes in total members, call 1818 or 17710245 before paying premium.</p> -->
+      </ion-card-content>
+    </ion-card>
+
+    <!-- <div *ngIf="addPassengerToggle">
+      <div class="doctor-card mb-3"  *ngFor="let passengerList of passengerList; let i = index">
+        <div class="actions">
+          <div class="ratings">
+            <span class="rating-count"><strong>Passenger {{i+1}}</strong></span>
+          </div>
+          <div class="comments">
+            <span class="comment-count"><strong>Name</strong> {{passengerList.fullName}}</span>
+          </div>
+          <div class="consultation">
+            <span class="fee"><strong>CID</strong>{{passengerList.cid}}</span>
+          </div>
+          <div class="consultation">
+            <span class="fee"><strong>Phone</strong> {{passengerList.phone}}</span>
+          </div>
+          <div class="consultation">
+            <span class="fee"><strong>Gender</strong> Male</span>
+          </div>
+          <div class="appo">
+            <a  class="btn" (click)="removePassenger(i)">Remove</a>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    <ion-card> </ion-card>
+    <ion-button size="large" expand="block" (click)="confirmPayment()">
+      <ion-icon name="cash-outline"></ion-icon>
+      <div>&nbsp;Pay Now</div>
+    </ion-button>
+  </main>
+</ion-content>

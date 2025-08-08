@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start" (click)="clear()">
+      <ion-back-button color="light">
+
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <header style="padding: 2rem 1.5rem 3rem 1.5rem;">
+    <nav>
+        <div class="info">
+            <h2 style="color: white;margin-top: 0%; margin-bottom: 14px;">
+              <strong>Nyekor Nyensung!! <br>
+                <p style="font-size: large;">Lets Keep Ourself Safe.</p>
+              </strong>
+            </h2>
+        </div>
+        <div class="img" style="background-image: url(img/user.jpg)"></div>
+    </nav>
+    <form>
+    <label class="px-2" style="color: white;">Tour Operator TPN / CID No :</label>
+    <div id="search-wrapper">
+      <i class="search-icon fas fa-search"></i>
+    <input style="background-color: white; color: black;" type="text" [(ngModel)]="TPNNumber" name="tourOperatorLicenseNo" id="search" placeholder="Enter TPN no. / CID">
+    <button id="search-button" (click)="searchTourOperator()"><ion-icon name="search-outline"></ion-icon></button>
+    </div>
+    </form>
+
+</header>
+
+<main >
+
+
+  <ion-card style="border-radius: 20px;--background: linear-gradient(315deg, #36d1dc  0%, #5b86e5 74%);">
+
+    <ion-item lines="none" style=" border-radius: 20px; --background: linear-gradient(315deg, #36d1dc  0%, #5b86e5 74%);">
+
+      <ion-grid *ngFor="let item of operatorDetails">
+        <ion-row style="margin-top: 10px;">
+          <ion-icon style="font-size: 22px;" color="light" name="person" ></ion-icon> &nbsp; &nbsp;
+          <ion-label color="light"><strong>Name - {{item.ORGN_NAME}}</strong></ion-label>
+        </ion-row> <br>
+        <ion-row>
+          <ion-icon style="font-size: 22px;" color="light" name="location-outline" ></ion-icon>&nbsp; &nbsp;
+          <ion-label color="light"><strong>Address - {{item.OFF_ADDRESS_1}}</strong></ion-label>
+        </ion-row>
+      </ion-grid>
+
+
+
+    </ion-item>
+  </ion-card>
+
+    <ion-card no-padding style="border-radius: 30px;">
+      <form class="form " #pilgrimDetails="ngForm" (ngSubmit)="calculateDuration()">
+        <label>
+          <span class="label">Destination: <small style="color: red; font-size: 21px;">&#42;</small></span>
+        </label>
+        <label class="mb-3">
+          <input required [ngModelOptions]="{ standalone: true }" [(ngModel)]="destination" placeholder="" type="text" class="input">
+        </label>
+
+        <label>
+          <span class="label">Place of boarding: <small style="color: red; font-size: 21px;">&#42;</small></span>
+        </label>
+        <label class="mb-3">
+          <input required [ngModelOptions]="{ standalone: true }" [(ngModel)]="originPlace" placeholder="" type="text" class="input">
+        </label>
+
+        <label>
+          <span class="label">Time of boarding: <small style="color: red; font-size: 21px;">&#42;</small></span>
+        </label>
+        <label class="mb-3">
+          <input required placeholder="" type="time" class="input">
+        </label>
+
+        <label><span class="label">Date of journey: <small style="color: red; font-size: 21px;">&#42;</small></span></label>
+        <label  class="mb-3">
+            <input (change)="updateDuration()" [ngModelOptions]="{ standalone: true }" [(ngModel)]="startDate" name="startDate" required="" placeholder="" type="date" class="input" min="{{ today | date: 'yyyy-MM-dd' }}">
+        </label>
+        <label><span class="label">Date of return : <small style="color: red; font-size: 21px;">&#42;</small></span></label>
+        <label class="mb-3">
+          <input (change)="updateDuration()" [ngModelOptions]="{ standalone: true }" [(ngModel)]="endDate" name="endDate" required="" placeholder="" type="date" class="input" min="{{ startDate | date: 'yyyy-MM-dd' }}">
+        </label>
+
+        <label><span class="label">Duration : <small style="color: red; font-size: 21px;">&#42;</small></span></label>
+        <label class="mb-3">
+          <input [ngModelOptions]="{ standalone: true }" [(ngModel)]="duration" name="endDate" required="" placeholder="" type="number" class="input" readonly>
+        </label>
+
+
+        <label><span class="label">Place of arrival : <small style="color: red; font-size: 21px;">&#42;</small></span></label>
+        <label class="mb-3">
+          <input required placeholder="" type="text" class="input">
+        </label>
+
+        <label>
+          <span class="label">Time of arrival: <small style="color: red; font-size: 21px;">&#42;</small></span>
+        </label>
+        <label class="mb-3">
+          <input required placeholder="" type="time" class="input">
+        </label>
+
+        <label ><span>Mode Of Transport : <small style="color: red; font-size: 21px;">&#42;</small></span></label>
+        <label class="mb-3">
+          <ion-select [ngModelOptions]="{ standalone: true }"  [(ngModel)]="carrierType" style=" width: 100%;
+          padding: 19px 10px 17px 10px;
+          outline: 0;
+          border: 1px solid rgba(105, 105, 105, 0.397);
+          border-radius: 10px;
+          background-color: #ffffff;"  label="Outline select" label-placement="floating" fill="outline">
+            <ion-select-option value="Air">Air</ion-select-option>
+            <ion-select-option value="Road">Road</ion-select-option>
+            <ion-select-option value="Others">Others</ion-select-option>
+          </ion-select>
+        </label>
+
+        <ion-button class="submit" type="submit" [disabled]="!carrierType || !duration || !endDate || !startDate || !originPlace || !destination">Next</ion-button>
+
+      </form>
+    </ion-card>
+
+</main>
+
+</ion-content>
