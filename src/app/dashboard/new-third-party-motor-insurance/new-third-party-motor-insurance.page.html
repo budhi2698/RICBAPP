@@ -23,43 +23,46 @@
       </ion-card-title>
     </ion-card-header>
     <ion-card-content>
-      <ion-searchbar [(ngModel)]="cidNumber" placeholder="Enter 11-digit CID" inputmode="numeric" animated="true"
-        (ionInput)="onCIDSearch()" debounce="500" class="custom-searchbar">
+      <ion-searchbar [(ngModel)]="cidNumber" placeholder="Enter 11-digit CID" inputmode="numeric" animated="true" maxlength="11"
+        (ionInput)="onCIDSearch()" (ionChange)="onCIDSearch()" class="custom-searchbar">
       </ion-searchbar>
 
       <div *ngIf="customerFound" class="customer-info ion-margin-top">
-        <ion-item lines="none" class="info-item">
-          <ion-icon name="person-circle-outline" slot="start"></ion-icon>
-          <ion-label class="info-label">Customer Details</ion-label>
+        <ion-item lines="none" class="customer-header">
+          <ion-icon name="person-circle-outline" slot="start" color="primary"></ion-icon>
+          <ion-label class="customer-title">Customer Details</ion-label>
         </ion-item>
 
-        <ion-grid class="info-grid">
+        <ion-grid class="customer-details-grid">
           <ion-row>
             <ion-col size="12" size-md="6">
-              <ion-item lines="none" class="compact-item">
-                <ion-label>CID:</ion-label>
-                <ion-text class="ion-text-end">{{customerData.identification_number}}</ion-text>
+              <ion-item lines="none" class="customer-detail-item">
+                <ion-label position="stacked" color="medium">CID Number</ion-label>
+                <ion-text class="customer-detail-text">{{customerData.identification_number}}</ion-text>
               </ion-item>
             </ion-col>
             <ion-col size="12" size-md="6">
-              <ion-item lines="none" class="compact-item">
-                <ion-label>Name:</ion-label>
-                <ion-text class="ion-text-end">{{customerData.customer_name}}</ion-text>
+              <ion-item lines="none" class="customer-detail-item">
+                <ion-label position="stacked" color="medium">Contact Number</ion-label>
+                <ion-text class="customer-detail-text">{{customerData.contacts[0].mobile_no}}</ion-text>
               </ion-item>
             </ion-col>
           </ion-row>
 
           <ion-row>
-            <ion-col size="12" size-md="6">
-              <ion-item lines="none" class="compact-item">
-                <ion-label>Contact:</ion-label>
-                <ion-text class="ion-text-end">{{customerData.contacts[0].mobile_no}}</ion-text>
+            <ion-col size="12">
+              <ion-item lines="none" class="customer-detail-item">
+                <ion-label position="stacked" color="medium">Customer Name</ion-label>
+                <ion-text class="customer-detail-text">{{customerData.customer_name}}</ion-text>
               </ion-item>
             </ion-col>
-            <ion-col size="12" size-md="6">
-              <ion-item lines="none" class="compact-item">
-                <ion-label>Address:</ion-label>
-                <ion-text class="ion-text-end">{{customerData.address[0].gewog}}</ion-text>
+          </ion-row>
+
+          <ion-row>
+            <ion-col size="12">
+              <ion-item lines="none" class="customer-detail-item">
+                <ion-label position="stacked" color="medium">Address</ion-label>
+                <ion-text class="customer-detail-text">{{customerData.address[0].gewog}}</ion-text>
               </ion-item>
             </ion-col>
           </ion-row>
@@ -81,25 +84,24 @@
       <ion-card-content>
         <ion-grid>
           <ion-row>
-            <ion-col size="6">
-              <ion-item lines="none" class="compact-item">
-                <ion-label>Proposal Date:</ion-label>
-                <ion-text>{{currentDate | date:'dd/MM/yyyy'}}</ion-text>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="info-item">
+                <ion-label position="stacked" color="medium">Proposal Date</ion-label>
+                <ion-text class="info-text">{{currentDate | date:'dd/MM/yyyy'}}</ion-text>
               </ion-item>
             </ion-col>
-            <ion-col size="6">
-              <ion-item lines="none" class="compact-item">
-                <!-- This date should be one day less than the current date -->
-                <ion-label>End Date:</ion-label>
-                <ion-text>{{ endDate | date:'yyyy-MM-dd' }}</ion-text>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="info-item">
+                <ion-label position="stacked" color="medium">End Date</ion-label>
+                <ion-text class="info-text">{{ endDate | date:'dd/MM/yyyy' }}</ion-text>
               </ion-item>
             </ion-col>
           </ion-row>
           <ion-row>
-            <ion-col>
-              <ion-item lines="none" class="compact-item">
-                <ion-label>Registered Owner:</ion-label>
-                <ion-text>{{customerData.customer_name}}</ion-text>
+            <ion-col size="12">
+              <ion-item lines="none" class="info-item">
+                <ion-label position="stacked" color="medium">Registered Owner</ion-label>
+                <ion-text class="info-text">{{customerData.customer_name}}</ion-text>
               </ion-item>
             </ion-col>
           </ion-row>
@@ -119,7 +121,7 @@
         <ion-list lines="none" class="compact-list">
           <ion-item class="form-field">
             <ion-label position="stacked">Registration Type</ion-label>
-            <ion-select [(ngModel)]="vehicleData.registrationType" interface="action-sheet">
+            <ion-select [(ngModel)]="vehicleData.registrationType" interface="action-sheet" (ionChange)="onRegistrationTypeChange()">
               <ion-select-option *ngFor="let type of registrationTypes" [value]="type.registrationTypeCode">
                 {{ type.registrationTypeDesc }}
               </ion-select-option>
@@ -190,48 +192,57 @@
           </ion-modal>
 
           <ion-grid>
-            <!-- Single column layout for better mobile readability -->
+            <!-- Improved layout for better text handling -->
             <ion-row>
-              <ion-col size="12" size-md="6">
-                <ion-item lines="none" class="compact-item">
-                  <ion-label>Model:</ion-label>
-                  <ion-text>{{ vehicleData.model || 'Maruti lxi' }}</ion-text>
-                </ion-item>
-              </ion-col>
-              <ion-col size="12" size-md="6">
-                <ion-item lines="none" class="compact-item">
-                  <ion-label>CC:</ion-label>
-                  <ion-text>{{ vehicleData.cc || '500cc' }}</ion-text>
+              <ion-col size="12">
+                <ion-item lines="none" class="info-item">
+                  <ion-label position="stacked" color="medium">Model</ion-label>
+                  <ion-text class="info-text">{{ vehicleData.model || 'Maruti lxi' }}</ion-text>
                 </ion-item>
               </ion-col>
             </ion-row>
 
             <ion-row>
               <ion-col size="12" size-md="6">
-                <ion-item lines="none" class="compact-item">
-                  <ion-label>Fuel Type:</ion-label>
-                  <ion-text>{{
+                <ion-item lines="none" class="info-item">
+                  <ion-label position="stacked" color="medium">CC</ion-label>
+                  <ion-text class="info-text">{{ vehicleData.cc || '500cc' }}</ion-text>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12" size-md="6">
+                <ion-item lines="none" class="info-item">
+                  <ion-label position="stacked" color="medium">Fuel Type</ion-label>
+                  <ion-text class="info-text">{{
                     vehicleData.fuelType === 'P'
                     ? 'Petrol'
                     : vehicleData.fuelType === 'D'
                     ? 'Diesel'
+                    : vehicleData.fuelType === 'E'
+                    ? 'Electric'
                     : vehicleData.fuelType || 'Petrol'
                     }}</ion-text>
-                </ion-item>
-              </ion-col>
-              <ion-col size="12" size-md="6">
-                <ion-item lines="none" class="compact-item">
-                  <ion-label>Passenger Capacity:</ion-label>
-                  <ion-text>{{ vehicleData.passengerCapacity || '5' }}</ion-text>
                 </ion-item>
               </ion-col>
             </ion-row>
 
             <ion-row>
+              <ion-col size="12">
+                <ion-item class="form-field">
+                  <ion-label position="stacked">Passenger Capacity</ion-label>
+                  <ion-input [(ngModel)]="vehicleData.passengerCapacity" type="number" placeholder="Enter passenger capacity"></ion-input>
+                </ion-item>
+                <ion-note color="medium" class="passenger-disclaimer">
+                  <ion-icon name="information-circle-outline" size="small"></ion-icon>
+                  Number of passengers including driver as per RC
+                </ion-note>
+              </ion-col>
+            </ion-row>
+
+            <ion-row *ngIf="vehicleData.registrationType === '7' && vehicleData.vehicleType === '2'">
               <ion-col size="12" size-md="6">
-                <ion-item lines="none" class="compact-item">
-                  <ion-label>Gross Vehicle Weight:</ion-label>
-                  <ion-text>{{ vehicleData.weight || '500' }}</ion-text>
+                <ion-item lines="none" class="info-item">
+                  <ion-label position="stacked" color="medium">Gross Vehicle Weight</ion-label>
+                  <ion-text class="info-text">{{ vehicleData.weight || '500' }} kg</ion-text>
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -240,7 +251,7 @@
 
           <ion-item class="form-field">
             <ion-label position="stacked">Registration No</ion-label>
-            <ion-input [(ngModel)]="vehicleData.registrationNo" type="text"></ion-input>
+            <ion-input [(ngModel)]="vehicleData.registrationNo" type="text" placeholder="e.g., BP-1-A-12345"></ion-input>
           </ion-item>
 
           <ion-item class="form-field">
@@ -264,7 +275,7 @@
               max="2050-12-31"></ion-datetime>
           </ion-item>
 
-          <ion-item *ngIf="vehicleData.vehicleType === 'truck'" class="form-field">
+          <ion-item *ngIf="vehicleData.registrationType === '7' && vehicleData.vehicleType === '2'" class="form-field">
             <ion-label position="stacked">Weight (kg)</ion-label>
             <ion-input [(ngModel)]="vehicleData.weight" type="number"></ion-input>
           </ion-item>
@@ -273,78 +284,144 @@
     </ion-card>
 
     <!-- Add-Ons Section -->
-    <ion-card class="form-card">
+    <ion-card class="addon-card">
       <ion-card-header class="card-header">
         <ion-card-title class="card-title">
-          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
           Add-On Cover
         </ion-card-title>
       </ion-card-header>
-      <ion-card-content>
-        <ion-item lines="none" class="addon-item">
-          <ion-checkbox slot="start" [(ngModel)]="addOns.paCover" checked disabled></ion-checkbox>
-          <p>PA Cover for Driver and Passengers</p>
-          <ion-badge color="primary" slot="end">Recommended</ion-badge>
-        </ion-item>
+      <ion-card-content class="addon-content">
+        <div class="addon-item-container">
+          <ion-item lines="none" class="addon-item-enhanced">
+            <div class="addon-checkbox-wrapper" slot="start">
+              <ion-checkbox [(ngModel)]="addOns.paCover" checked disabled color="success"></ion-checkbox>
+            </div>
+            <div class="addon-details">
+              <div class="addon-title">
+                <ion-icon name="people-outline" class="addon-icon"></ion-icon>
+                <h3>PA Cover for Driver and Passengers</h3>
+              </div>
+              <div class="addon-description">
+                <p>Personal Accident coverage provides financial protection for driver and passengers in case of accidental injury or death.</p>
+              </div>
+              <div class="addon-benefits">
+                <ion-chip color="success" outline="true">
+                  <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+                  <ion-label>Recommended</ion-label>
+                </ion-chip>
+                <ion-chip color="primary" outline="true">
+                  <ion-icon name="medical-outline" slot="start"></ion-icon>
+                  <ion-label>Medical Coverage</ion-label>
+                </ion-chip>
+              </div>
+            </div>
+          </ion-item>
+        </div>
       </ion-card-content>
     </ion-card>
 
     <!-- Premium Calculation Section -->
-    <ion-card *ngIf="showPremium" class="premium-card">
-      <ion-card-header class="card-header">
-        <ion-card-title class="card-title">
-          <ion-icon name="calculator-outline" slot="start"></ion-icon>
-          Premium Calculation
+    <ion-card *ngIf="showPremium" class="premium-card-enhanced">
+      <ion-card-header class="premium-header">
+        <ion-card-title class="premium-title">
+          <ion-icon name="calculator-outline" class="premium-icon"></ion-icon>
+          <div class="title-text">
+            <h2>Premium Breakdown</h2>
+            <p>Detailed cost calculation</p>
+          </div>
         </ion-card-title>
       </ion-card-header>
-      <ion-card-content>
-        <ion-list lines="none">
-          <!-- Vehicle Type Info -->
-          <ion-item class="premium-info">
-            <ion-label>
-              <!-- <h3>{{ getVehicleTypeDisplayName() }}</h3> -->
-              <p *ngIf="vehicleData.cc">Engine: {{ vehicleData.cc }} CC</p>
-              <p *ngIf="vehicleData.weight && vehicleData.vehicleType === 'truck'">Weight: {{ vehicleData.weight }} kg
-              </p>
-              <p *ngIf="vehicleData.passengerCapacity">Capacity: {{ vehicleData.passengerCapacity }} passengers</p>
-            </ion-label>
-          </ion-item>
+      <ion-card-content class="premium-content">
+        <!-- Vehicle Summary -->
+        <div class="vehicle-summary">
+          <div class="summary-header">
+            <ion-icon name="car-outline" color="primary"></ion-icon>
+            <span>Vehicle Information</span>
+          </div>
+          <div class="summary-details">
+            <span *ngIf="vehicleData.cc" class="detail-chip">
+              <ion-icon name="speedometer-outline"></ion-icon>
+              {{ vehicleData.cc }} CC
+            </span>
+            <span *ngIf="vehicleData.weight && vehicleData.registrationType === '7' && vehicleData.vehicleType === '2'" class="detail-chip">
+              <ion-icon name="barbell-outline"></ion-icon>
+              {{ vehicleData.weight }} kg
+            </span>
+            <span *ngIf="vehicleData.passengerCapacity" class="detail-chip">
+              <ion-icon name="people-outline"></ion-icon>
+              {{ vehicleData.passengerCapacity }} passengers
+            </span>
+          </div>
+        </div>
 
-          <ion-item class="premium-divider"></ion-item>
-
+        <div class="premium-breakdown">
           <!-- Base Premium -->
-          <ion-item class="premium-item">
-            <ion-label>Base TP Cover</ion-label>
-            <ion-text slot="end">{{ premiumDetails.base | currency:'BTN':'symbol':'1.2-2' }}</ion-text>
-          </ion-item>
-
-          <!-- PA Cover Breakdown -->
-          <div *ngIf="addOns.paCover && premiumDetails.paCover > 0">
-            <!-- Driver PA Cover -->
-            <ion-item class="premium-item">
-              <ion-label>PA Cover - Driver</ion-label>
-              <ion-text slot="end">{{ 150 | currency:'BTN':'symbol':'1.2-2' }}</ion-text>
-            </ion-item>
-
-            <!-- Passenger PA Cover (if applicable) -->
-            <ion-item *ngIf="getPaCoverPassengerCount() > 0" class="premium-item">
-              <ion-label>
-                PA Cover - Passengers ({{ getPaCoverPassengerCount() }} × {{ getPaCoverPassengerRate() |
-                currency:'BTN':'symbol':'1.0-0' }})
-              </ion-label>
-              <ion-text slot="end">{{ (getPaCoverPassengerCount() * getPaCoverPassengerRate()) |
-                currency:'BTN':'symbol':'1.2-2' }}</ion-text>
-            </ion-item>
+          <div class="premium-row base-premium">
+            <div class="premium-label">
+              <ion-icon name="shield-outline" class="row-icon"></ion-icon>
+              <div class="label-content">
+                <h4>Third Party Liability Cover</h4>
+                <p>Basic coverage as per regulations</p>
+              </div>
+            </div>
+            <div class="premium-amount base-amount">
+              {{ premiumDetails.base | currency:'BTN':'symbol':'1.2-2' }}
+            </div>
           </div>
 
-          <!-- Total Premium -->
-          <ion-item class="premium-divider"></ion-item>
-          <ion-item class="premium-total">
-            <ion-label><strong>Total Premium</strong></ion-label>
-            <ion-text slot="end"><strong>{{ premiumDetails.total | currency:'BTN':'symbol':'1.2-2'
-                }}</strong></ion-text>
-          </ion-item>
-        </ion-list>
+          <!-- PA Cover Section -->
+          <div *ngIf="addOns.paCover && premiumDetails.paCover > 0" class="pa-cover-section">
+            <div class="section-header">
+              <ion-icon name="people-circle-outline" color="success"></ion-icon>
+              <span>Personal Accident Cover</span>
+            </div>
+
+            <!-- Driver PA Cover -->
+            <div class="premium-row pa-premium">
+              <div class="premium-label sub-label">
+                <ion-icon name="person-outline" class="row-icon small"></ion-icon>
+                <div class="label-content">
+                  <h4>Driver Coverage</h4>
+                  <p>Personal accident protection</p>
+                </div>
+              </div>
+              <div class="premium-amount">
+                {{ 150 | currency:'BTN':'symbol':'1.2-2' }}
+              </div>
+            </div>
+
+            <!-- Passenger PA Cover -->
+            <div *ngIf="getPaCoverPassengerCount() > 0" class="premium-row pa-premium">
+              <div class="premium-label sub-label">
+                <ion-icon name="people-outline" class="row-icon small"></ion-icon>
+                <div class="label-content">
+                  <h4>Passenger Coverage</h4>
+                  <p>{{ getPaCoverPassengerCount() }} passengers × {{ getPaCoverPassengerRate() | currency:'BTN':'symbol':'1.0-0' }}</p>
+                </div>
+              </div>
+              <div class="premium-amount">
+                {{ (getPaCoverPassengerCount() * getPaCoverPassengerRate()) | currency:'BTN':'symbol':'1.2-2' }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Section -->
+          <div class="total-section">
+            <div class="premium-row total-row">
+              <div class="premium-label">
+                <ion-icon name="checkmark-circle" class="row-icon total-icon" color="success"></ion-icon>
+                <div class="label-content">
+                  <h3>Total Premium Amount</h3>
+                  <p>Annual premium (including all covers)</p>
+                </div>
+              </div>
+              <div class="premium-amount total-amount">
+                {{ premiumDetails.total | currency:'BTN':'symbol':'1.2-2' }}
+              </div>
+            </div>
+          </div>
+        </div>
       </ion-card-content>
     </ion-card>
 

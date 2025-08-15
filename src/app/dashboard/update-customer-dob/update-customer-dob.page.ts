@@ -40,7 +40,7 @@ export class UpdateCustomerDobPage implements OnInit {
       dob: this.dob,
      };
      this.presentLoading();
-     this.http.post('http://apps.ricb.com.bt/MyRICBapi/updatedob.php', JSON.stringify(data),{}).subscribe((response: any) => {
+     this.http.post('http://apps.ricb.bt/MyRICBapi/updatedob.php', JSON.stringify(data),{}).subscribe((response: any) => {
      console.log(response);
 });
     this.message = 'Date of Birth Updated';

@@ -121,7 +121,7 @@ export class DataService {
 
   getCreditInvestment(cidNo) {
     console.log(cidNo);
-    const url = `http://apps.ricb.com.bt/MyRICBapi/creditAccount.php?cid=${cidNo}`;
+    const url = `http://apps.ricb.bt/MyRICBapi/creditAccount.php?cid=${cidNo}`;
     //  const url = `https://apps.ricb.bt/mbob/credit.php?cid=${cidNo}`;
 
     // const url = `${API_URL}/credit/creditInvestment/${cidNo}`;
@@ -309,7 +309,7 @@ export class DataService {
   // }
 
   getCreditInvestmentDetails(policyNo: any) {
-    const url = `http://apps.ricb.com.bt/MyRICBapi/creditDetails.php?cid=${policyNo}`;
+    const url = `http://apps.ricb.bt/MyRICBapi/creditDetails.php?cid=${policyNo}`;
     // const url = `${API_URL}/creditinvestmentdetails?accountNo=${policyNo}`;
 
     const requestUrl = encodeURI(url);
@@ -362,9 +362,22 @@ export class DataService {
     orderNo: any,
     remitterCid: any
   ) {
-    const url = `http://localhost:8080/insurance/insertLifePayment?cidNo=${cidNo}&custName=${customerName}&deptCode=${departmentCode}&policyNo=${policyNo}&amount=${amountToPay}&orderNo=${orderNo}&remitterCid=${remitterCid}`;
+    const url = `http://localhost:8080/insurance/insertLifePayment`;
+
+    const requestBody = {
+      cidNo: cidNo,
+      custName: customerName,
+      deptCode: departmentCode,
+      policyNo: policyNo,
+      amount: amountToPay,
+      orderNo: orderNo,
+      remitterCid: remitterCid,
+    };
+
     console.log('URL:', url);
-    return this.http.post(url, {});
+    console.log('Request Body:', requestBody);
+
+    return this.http.post(url, requestBody);
   }
 
   insertIntoTransactionTable(payload: any) {
@@ -420,7 +433,7 @@ export class DataService {
   }
 
   getPPFMemo(cidNo: any) {
-    const url = `http://apps.ricb.com.bt:8080/ricbapi/api/ricb/ppfmemo?cidNo=${cidNo}`;
+    const url = `http://apps.ricb.bt:8080/ricbapi/api/ricb/ppfmemo?cidNo=${cidNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
@@ -438,7 +451,7 @@ export class DataService {
     debitAuthCode: any,
     orderNo: any
   ) {
-    const url = `http://localhost:8080/updatePaymentFinal?txnId=${transactionId}&remitterBank==${bankId}&accNo=${accountNo}&authCode=${debitAuthCode}&orderNo=${orderNo}`;
+    const url = `http://localhost:8080/insurance/updatePaymentFinal?txnId=${transactionId}&remitterBank==${bankId}&accNo=${accountNo}&authCode=${debitAuthCode}&orderNo=${orderNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }

@@ -370,7 +370,7 @@ export class OverseasTravelInsurancePage implements OnInit {
      };
      console.log(data);
      this.presentLoading();
-     this.http.post('http://apps.ricb.com.bt/MyRICBapi/otip_data_submit.php', JSON.stringify(data),{}).subscribe((response: any) => {
+     this.http.post('http://apps.ricb.bt/MyRICBapi/otip_data_submit.php', JSON.stringify(data),{}).subscribe((response: any) => {
       console.log(response);
       this.hideLoader();
     });

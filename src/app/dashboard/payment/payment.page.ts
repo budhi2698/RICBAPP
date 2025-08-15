@@ -10,6 +10,7 @@ import {
 import { PopoverPage } from 'src/app/component/popover/popover.page';
 import { PolicyReqDto } from 'src/app/core/DTIModel';
 import { DataService } from 'src/app/core/data.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-payment',
@@ -52,7 +53,8 @@ export class PaymentPage implements OnInit {
     private popoverController: PopoverController,
     private formBuilder: FormBuilder,
     private router: Router,
-    private dataService: DataService
+    private dataService: DataService,
+    private http: HttpClient
   ) {}
 
   ngOnInit() {
@@ -203,6 +205,21 @@ export class PaymentPage implements OnInit {
               };
               this.router.navigate(
                 ['/dashboard/motor-cp-renewal-detail'],
+                navigationExtras
+              );
+            } else if (this.policyType === 'mtp') {
+              // Handle new Motor Third Party insurance
+              let navigationExtras: NavigationExtras = {
+                queryParams: {
+                  param: this.policyNumber,
+                  payType: this.policyType,
+                  remitterCid: this.cidNumber,
+                  transactionId: this.transactionId,
+                  success: 'true',
+                },
+              };
+              this.router.navigate(
+                ['/dashboard/new-third-party-motor-insurance'],
                 navigationExtras
               );
             }
@@ -377,12 +394,26 @@ export class PaymentPage implements OnInit {
                       (Error) => {};
                   }
 
+                  const accountNo = this.paymentForm.get('accountNo').value;
                   this.validateDebitAuthCode(
                     debitAuthCode[1],
                     bfs_remitterBankId[1],
                     this.policyType,
                     date,
-                    time
+                    time,
+                    {
+                      transactionId: this.transactionId,
+                      transactionDate: date,
+                      remitterName: 'Mobile App User',
+                      remitterBank: bfs_remitterBankId[1],
+                      remitterMobileNo: this.cidNumber,
+                      transactionStatus:
+                        debitAuthCode[1] === '00' ? 'SUCCESS' : 'FAILED',
+                      dataSource: 'MyRICB',
+                      remitterAccountNo: accountNo,
+                      authCode: debitAuthCode[1],
+                      responseCode: debitAuthCode[1],
+                    }
                   );
                   let typeOfPolicy = null;
                   if (this.policyType == 'credit') {
@@ -462,10 +493,10 @@ export class PaymentPage implements OnInit {
       processCore: 'Y',
       errLog: 'err',
       underwritingYear: new Date(tx.transactionDate).getFullYear().toString(),
-      policyStartDate: "2026-04-01T00:00:00",
-      policyEndDate: "2027-03-31T00:00:00",
-      dzongCode: src.DZONGKHAG,
-      gewogCode: src.GEWOG,
+      policyStartDate: '2026-04-01T00:00:00',
+      policyEndDate: '2027-03-31T00:00:00',
+      dzongCode: src.DZONG_CODE,
+      gewogCode: src.GEWOG_CODE,
       village: src.VILLAGE,
       customerCid: src.CITIZEN_ID,
       customerName: src.HEAD_FAMILY_NAME,
@@ -483,28 +514,28 @@ export class PaymentPage implements OnInit {
   }
 
   formatDate(date: string | Date): string {
-  const d = new Date(date);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
 
- formatDateOnly(date: string | Date): string {
-  const d = new Date(date);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
+  formatDateOnly(date: string | Date): string {
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
 
   validateDebitAuthCode(
     debitAuthCode,
     remitterBankId,
     typeOfPolicy,
     date,
-    time
+    time,
+    paymentData?: any
   ) {
     console.log(
       debitAuthCode,
@@ -627,14 +658,19 @@ export class PaymentPage implements OnInit {
     }
 
     const accountNo = this.paymentForm.get('accountNo').value;
-    // this.updatePayment(
-    //   this.transactionId,
-    //   remitterBankId,
-    //   accountNo,
-    //   debitAuthCode
-    // );
+    this.updatePayment(
+      this.transactionId,
+      remitterBankId,
+      accountNo,
+      debitAuthCode
+    );
 
-    this.presentAlert();
+    // Create MTP policy after successful payment
+    if (debitAuthCode === '00' && this.policyType === 'mtp' && paymentData) {
+      this.createMTPPolicy(paymentData);
+    } else {
+      this.presentAlert();
+    }
   }
   updatePayment(transactionId, remitterBankId, bankAccountNo, debitAuthCode) {
     this.dataService
@@ -710,6 +746,177 @@ export class PaymentPage implements OnInit {
       buttons: ['OK'],
     });
     await alert.present();
+  }
+
+  // NEW: Create MTP policy after successful payment
+  async createMTPPolicy(paymentData: any) {
+    const loading = await this.loadingCtrl.create({
+      message: 'Processing payment and creating policy...',
+      spinner: 'crescent',
+    });
+    await loading.present();
+
+    try {
+      // Get the stored policy data from localStorage or session
+      const storedPolicyData = sessionStorage.getItem('pendingMTPPolicy');
+
+      if (!storedPolicyData) {
+        throw new Error('Policy data not found. Please try again.');
+      }
+
+      const policyData = JSON.parse(storedPolicyData);
+      const accountNo = this.paymentForm.get('accountNo').value;
+
+      // First: Call insertLifePayment with all payment details
+      // Create the request body object
+      const lifePaymentRequestBody = {
+        cidNo: this.cidNumber,
+        custName: policyData.customerName,
+        deptCode: '15',
+        policyNo: policyData.registrationNo,
+        amount: this.txnAmount,
+        orderNo: this.orderNo,
+        remitterCid: this.cidNumber,
+        authCode: paymentData.authCode,
+        remitterBank: paymentData.remitterBank,
+        remitterName: paymentData.remitterName,
+        remitterAccountNo: paymentData.remitterAccountNo,
+        responseCode: paymentData.responseCode,
+        transactionId: paymentData.transactionId,
+        transactionStatus: paymentData.transactionStatus,
+      };
+
+      // Make the POST request with the request body
+      const paymentRecordResponse = await this.http
+        .post<any>(
+          'http://localhost:8080/insurance/insertLifePayment',
+          lifePaymentRequestBody
+        )
+        .toPromise();
+
+      console.log('Payment record inserted:', paymentRecordResponse);
+
+      // Update policy data with actual payment information
+      const finalPolicyData = {
+        ...policyData,
+        transactionId: paymentData.transactionId,
+        transactionDate: this.formatToDDMMYYYY(paymentData.transactionDate),
+        remitterName: paymentData.remitterName,
+        remitterBank: paymentData.remitterBank,
+        remitterMobileNo: paymentData.remitterMobileNo,
+        transactionStatus: paymentData.transactionStatus,
+        dataSource: paymentData.dataSource,
+        remmiterAccountNo: accountNo,
+        updatedDate: new Date().toISOString(),
+        remarks:
+          'Policy created via mobile application after successful payment',
+      };
+
+      // Second: Call the MTP policy creation API
+      const response = await this.http
+        .post<any>('http://localhost:8080/api/mtp-policies', finalPolicyData)
+        .toPromise();
+
+      await loading.dismiss();
+
+      if (response.success) {
+        // Clear stored policy data
+        sessionStorage.removeItem('pendingMTPPolicy');
+
+        // Show success message with policy creation details
+        this.status = 'Success';
+        this.message =
+          `Payment successful and policy created!<br><br>` +
+          `Payment Amount: Nu.${this.txnAmount}<br>` +
+          `Policy Serial No: ${response.serialNo}<br>` +
+          `Transaction ID: ${this.transactionId}<br>` +
+          `Payment Date: ${paymentData.transactionDate}`;
+        this.css = 'alert-success';
+
+        this.presentAlert().then(() => {
+          // Navigate back to the motor insurance page with success flag
+          let navigationExtras: NavigationExtras = {
+            queryParams: {
+              success: 'true',
+              serialNo: response.serialNo,
+              transactionId: this.transactionId,
+            },
+          };
+          this.router.navigate(
+            ['/dashboard/new-third-party-motor-insurance'],
+            navigationExtras
+          );
+        });
+      } else {
+        throw new Error(response.message || 'Failed to create policy');
+      }
+    } catch (error: any) {
+      await loading.dismiss();
+      console.error('Error creating MTP policy:', error);
+
+      this.status = 'Error';
+      this.message = `Payment was successful, but policy creation failed: ${
+        error.message || 'Unknown error'
+      }. Please contact support with transaction ID: ${this.transactionId}`;
+      this.css = 'alert-error';
+      this.presentAlert();
+    }
+  }
+
+  formatToDDMMYYYY(dateString: string): string {
+    console.log('formatToDDMMYYYY input:', dateString);
+
+    let date: Date;
+
+    // If it's already in dd/MM/yyyy format, return as is
+    if (dateString && dateString.match(/^\d{2}\/\d{2}\/\d{4}$/)) {
+      console.log('Already in dd/MM/yyyy format, returning:', dateString);
+      return dateString;
+    }
+
+    // If it's in ISO format (contains T), parse it
+    if (dateString && dateString.includes('T')) {
+      date = new Date(dateString);
+      console.log('Parsed ISO format');
+    }
+    // If it's in YYYY/MM/DD format, convert
+    else if (dateString && dateString.includes('/')) {
+      const parts = dateString.split('/');
+      if (parts.length === 3) {
+        // Create date from YYYY/MM/DD format
+        date = new Date(
+          parseInt(parts[0]),
+          parseInt(parts[1]) - 1,
+          parseInt(parts[2])
+        );
+        console.log('Parsed YYYY/MM/DD format');
+      } else {
+        date = new Date();
+      }
+    }
+    // If it's in YYYY-MM-DD format, convert
+    else if (
+      dateString &&
+      dateString.includes('-') &&
+      dateString.length === 10
+    ) {
+      date = new Date(dateString);
+      console.log('Parsed YYYY-MM-DD format');
+    }
+    // Fallback to current date
+    else {
+      date = new Date();
+      console.log('Unrecognized format, using current date');
+    }
+
+    // Format to dd/MM/yyyy
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0'); // +1 because months are 0-indexed
+    const year = date.getFullYear().toString();
+
+    const formattedDate = `${day}/${month}/${year}`;
+    console.log('Final formatted date:', formattedDate);
+    return formattedDate;
   }
 
   // convenience getter for easy access to form fields

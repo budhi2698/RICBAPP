@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { PopoverController, AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { PopoverPage } from 'src/app/component/popover/popover.page';
+import { Router, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-new-third-party-motor-insurance',
@@ -18,11 +19,13 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   filteredManufacturers: string[] = [...this.manufacturers];
   isManufacturerModalOpen = false;
   manufacturerSearchTerm = '';
+  customerCode='';
 
   // API Base URL
   private apiUrl = 'http://localhost:8080/api/mtp-policies';
   private apiUrlCustomer = 'http://ccdb.ricb.bt/api/getcustomerdetails';
   private bearerToken = 'ZJXS2TnhIosLeUeZI7rN2vcu3j3Tz2MMqlytKIwnxSaPkOnMf7PB0FwPhMG8ATgv';
+  private customerCodeSearch = 'http://localhost:8080/api/customer'
 
 
   constructor(
@@ -30,13 +33,19 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     private http: HttpClient,
     private alertController: AlertController,
     private loadingController: LoadingController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private router: Router
   ) { }
 
   ngOnInit() {
     this.fetchRegistrationTypes();
     this.fetchVehicleTypes();
     this.fetchManufacturers();
+    // Initialize registration prefix with default registration type
+    this.updateRegistrationPrefix();
+
+    // Check if returning from successful payment
+    this.checkPaymentReturn();
   }
 
   fetchRegistrationTypes() {
@@ -133,6 +142,7 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     if (this.filteredModels.length > 0) {
       const model = this.filteredModels[0];
       this.vehicleData.model = model.modelName;
+      this.vehicleData.modelCode = model.modelCode;
       this.vehicleData.cc = model.cc || 0;
       this.vehicleData.fuelType = model.fuel;
       this.vehicleData.passengerCapacity = model.passengerCapacity;
@@ -143,6 +153,48 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       this.vehicleData.fuelType = '';
       this.vehicleData.passengerCapacity = '';
       this.vehicleData.weight = '';
+    }
+  }
+
+  // Handle registration type change and auto-populate prefix
+  onRegistrationTypeChange() {
+    this.updateRegistrationPrefix();
+  }
+
+  // Method to get registration prefix based on registration type
+  getRegistrationPrefix(registrationType: string): string {
+    switch(registrationType) {
+      case '1': return 'RBA-';
+      case '2': return 'BG-';
+      case '3': return 'RBP-';
+      case '4': return 'BP-';
+      case '5': return 'BT-';
+      case '6': return 'RBG-';
+      case '7': return '';
+      default: return '';
+    }
+  }
+
+  // Update registration number with prefix
+  updateRegistrationPrefix() {
+    const prefix = this.getRegistrationPrefix(this.vehicleData.registrationType);
+
+    // If there's already a registration number, preserve the number part
+    if (this.vehicleData.registrationNo) {
+      // Remove any existing prefix
+      let numberPart = this.vehicleData.registrationNo;
+      const existingPrefixes = ['RBA-', 'BG-', 'RBP-', 'BP-', 'BT-', 'RBG-'];
+
+      for (const existingPrefix of existingPrefixes) {
+        if (numberPart.startsWith(existingPrefix)) {
+          numberPart = numberPart.substring(existingPrefix.length);
+          break;
+        }
+      }
+
+      this.vehicleData.registrationNo = prefix + numberPart;
+    } else {
+      this.vehicleData.registrationNo = prefix;
     }
   }
 
@@ -174,15 +226,16 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
 );
   policyStartDate: string = new Date().toISOString();
   vehicleData: any = {
-    registrationType: 'private',
+    registrationType: '4', // Default to private vehicle (BP-)
     vehicleType: 'car',
     manufacturer: '',
     cc: '',
     model: '',
+    modelCode: '',
     variant: '',
     fuelType: '',
     passengerCapacity: '',
-    registrationNo: '',
+    registrationNo: 'BP-', // Default prefix for private vehicles
     yearOfManufacture: '',
     engineNo: '',
     chassisNo: '',
@@ -211,7 +264,9 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
 
   // Handle CID search
   onCIDSearch() {
-    if (this.cidNumber.length >= 10) {
+    console.log('CID Search called, length:', this.cidNumber.length, 'CID:', this.cidNumber);
+    if (this.cidNumber && this.cidNumber.length >= 11) {
+      console.log('Calling getCustomerDetails...');
       this.getCustomerDetails();
     } else {
       // Clear results if CID is too short
@@ -230,6 +285,7 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     this.http.get(`${this.apiUrlCustomer}/${this.cidNumber}`, { headers }).subscribe({
       next: (response:any) => {
         this.customerData = response.response_data;
+        this.getCustomerCode(this.cidNumber);
         this.customerFound = true;
         this.showProposalForm = true;
         console.log('Customer details:', response);
@@ -241,6 +297,13 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
         this.customerData = null;
       }
     });
+  }
+
+  getCustomerCode(cid:any){
+    this.http.get(`${this.customerCodeSearch}/search?citizenId=${cid}`).subscribe((response:any)=>{
+      console.log(response);
+      this.customerCode = response.customerCode
+    })
   }
 
   // Mock customer search function
@@ -287,10 +350,11 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
 
   getPaCoverPassengerRate(): number {
     const vehicleType = this.vehicleData.vehicleType?.toLowerCase();
-
+    console.log(vehicleType);
     switch(vehicleType) {
       case 'taxi':
-      case 'bus':
+        return 210;
+      case '3':
         return 210;
       case 'car':
       case 'private':
@@ -449,10 +513,13 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       default:
         // OTHER MISC VEHICLES/EXCAVATORS
         basePremium = 500;
-
+        const driverCover = 150;
+          const passengerCount = Math.max(0, passengerCapacity - 1);
         // PA Cover for other vehicles
         if (this.addOns.paCover) {
-          paCoverPremium = 150; // Driver only
+          const passengerCount = Math.max(0, passengerCapacity - 1);
+          const passengerCover = passengerCount * 150;
+          paCoverPremium = driverCover + passengerCover;; // Driver only
         }
         break;
     }
@@ -494,12 +561,12 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       id: `POL${Date.now()}`, // Generate unique policy ID
       requestId: requestId,
       transactionId: transactionId,
-      transactionDate: new Date().toISOString(),
+      transactionDate: this.formatToDDMMYYYY(new Date().toISOString()),
       remitterName: this.customerData.customer_name,
       remitterBank: 'CUSTOMER_BANK', // You might need to add this field to your form
       remitterMobileNo: this.customerData.contact,
       transactionStatus: 'SUCCESS',
-      dataSource: 'MOBILE_APP',
+      dataSource: 'MyRICB',
       updatedDate: new Date().toISOString(),
       remarks: 'Policy created via mobile application',
       remmiterAccountNo: 'ACC' + Date.now(), // You might need to add this field
@@ -507,13 +574,13 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       // Policy specific fields
       underwritingYear: currentYear,
       productCode: 'MTP',
-      customerCode: this.customerData.id,
+      customerCode: this.customerCode,
       customerName: this.customerData.customer_name,
       customerCid: "11202005475",
 
-      // Policy dates
-      policyStartDate: policyStartDate.toISOString().split('T')[0], // Format: YYYY-MM-DD
-      policyEndDate: policyEndDate.toISOString().split('T')[0],
+      // Policy dates (ISO format for LocalDateTime)
+      policyStartDate: policyStartDate.toISOString(),
+      policyEndDate: this.subtractOneDay(policyEndDate).toISOString(),
 
       // Premium amounts
       basicTpCoverPremium: this.premiumDetails.base,
@@ -526,12 +593,12 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       insuredType: 'I',
       ricbEmployee: 'N', // You might want to add this as a form field
       quotaHolderName: this.customerData.customer_name,
-      tpLiability: 10000000, // 10 million default - you might want to make this configurable
+      tpLiability: this.vehicleData.vehicleType === '1' ? 200000 : 500000, // 10 million default - you might want to make this configurable
 
       // Vehicle details
       imported: 'N', // You might want to add this as a form field
-      model: this.vehicleData.model,
-      monthYear: this.vehicleData.yearOfManufacture + '/01', // Format: YYYY/MM
+      model: this.vehicleData.modelCode,
+      monthYear: this.vehicleData.yearOfManufacture + '-01', // Format: YYYY-MM
       cubicCapacity: parseInt(this.vehicleData.cc),
       engineNo: this.vehicleData.engineNo,
       chassisNo: this.vehicleData.chassisNo,
@@ -540,11 +607,75 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       fuelType: this.mapFuelType(this.vehicleData.fuelType),
       passengerCapacity: parseInt(this.vehicleData.passengerCapacity),
       weight: this.vehicleData.weight ? parseFloat(this.vehicleData.weight) : null,
-      purchaseDate: new Date(this.vehicleData.registrationDate).toISOString().split('T')[0],
-      registrationDate: new Date(this.vehicleData.registrationDate).toISOString().split('T')[0],
+      purchaseDate: new Date(this.vehicleData.registrationDate).toISOString(),
+      registrationDate: new Date(this.vehicleData.registrationDate).toISOString(),
       vehicleCategory: this.mapVehicleCategory(this.vehicleData.vehicleType)
     };
   }
+
+  // Function to format date to DD-MM-YYYY
+ formatDateToDDMMYYYY(date) {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+}
+
+// Function to subtract one day from date
+ subtractOneDay(date) {
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() - 1);
+    return newDate;
+}
+
+// Function to format date string to proper ISO DateTime format
+formatToDDMMYYYY(dateString: string): string {
+  console.log('formatToDDMMYYYY input:', dateString);
+
+  let date: Date;
+
+  // If it's already in dd/MM/yyyy format, return as is
+  if (dateString && dateString.match(/^\d{2}\/\d{2}\/\d{4}$/)) {
+    console.log('Already in dd/MM/yyyy format, returning:', dateString);
+    return dateString;
+  }
+
+  // If it's in ISO format (contains T), parse it
+  if (dateString && dateString.includes('T')) {
+    date = new Date(dateString);
+    console.log('Parsed ISO format');
+  }
+  // If it's in YYYY/MM/DD format, convert
+  else if (dateString && dateString.includes('/')) {
+    const parts = dateString.split('/');
+    if (parts.length === 3) {
+      // Create date from YYYY/MM/DD format
+      date = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+      console.log('Parsed YYYY/MM/DD format');
+    } else {
+      date = new Date();
+    }
+  }
+  // If it's in YYYY-MM-DD format, convert
+  else if (dateString && dateString.includes('-') && dateString.length === 10) {
+    date = new Date(dateString);
+    console.log('Parsed YYYY-MM-DD format');
+  }
+  // Fallback to current date
+  else {
+    date = new Date();
+    console.log('Unrecognized format, using current date');
+  }
+
+  // Format to dd/MM/yyyy
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0'); // +1 because months are 0-indexed
+  const year = date.getFullYear().toString();
+
+  const formattedDate = `${day}/${month}/${year}`;
+  console.log('Final formatted date:', formattedDate);
+  return formattedDate;
+}
 
   // Helper method to map fuel type
   private mapFuelType(fuelType: string): string {
@@ -571,8 +702,8 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     }
   }
 
-  // NEW METHOD: Save policy to backend
-  async savePolicy() {
+  // NEW METHOD: Save policy to backend with payment data
+  async savePolicy(paymentData?: any) {
     const loading = await this.loadingController.create({
       message: 'Creating policy...',
       spinner: 'crescent'
@@ -580,7 +711,16 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     await loading.present();
 
     try {
-      const policyData = this.createPolicyData();
+      let policyData;
+
+      if (paymentData) {
+        // Use payment data if provided (from successful payment)
+        policyData = this.createPolicyDataWithPayment(paymentData);
+      } else {
+        // Fallback to old method (for backward compatibility)
+        policyData = this.createPolicyData();
+      }
+
       console.log('Sending policy data:', policyData);
 
       const response = await this.http.post<any>(this.apiUrl, policyData).toPromise();
@@ -608,6 +748,70 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     }
   }
 
+  // NEW METHOD: Create policy data with actual payment information
+  createPolicyDataWithPayment(paymentData: any): any {
+    const currentYear = new Date().getFullYear();
+    const policyStartDate = new Date();
+    const policyEndDate = new Date();
+    policyEndDate.setFullYear(policyEndDate.getFullYear() + 1);
+
+    return {
+      // Required fields for the API with actual payment data
+      id: this.pendingPolicyData?.id || `POL${Date.now()}`,
+      requestId: paymentData.requestId || `REQ${Date.now()}`,
+      transactionId: paymentData.transactionId,
+      transactionDate: this.formatToDDMMYYYY(paymentData.transactionDate),
+      remitterName: paymentData.remitterName,
+      remitterBank: paymentData.remitterBank,
+      remitterMobileNo: paymentData.remitterMobileNo,
+      transactionStatus: paymentData.transactionStatus,
+      dataSource: paymentData.dataSource || 'MyRICB',
+      updatedDate: new Date().toISOString(),
+      remarks: 'Policy created via mobile application after successful paymentssssssssssssssss',
+      remmiterAccountNo: paymentData.remitterAccountNo,
+
+      // Policy specific fields
+      underwritingYear: currentYear,
+      productCode: 'MTP',
+      customerCode: this.customerCode,
+      customerName: this.customerData.customer_name,
+      customerCid: this.cidNumber,
+
+      // Policy dates (ISO format for LocalDateTime)
+      policyStartDate: policyStartDate.toISOString(),
+      policyEndDate: this.subtractOneDay(policyEndDate).toISOString(),
+
+      // Premium amounts
+      basicTpCoverPremium: this.premiumDetails.base,
+      premiumOwnerDriver: 150, // PA cover for driver
+      premiumHelper: 50, // Set to 0 if no helper
+      premiumPassenger: this.premiumDetails.paCover - 150, // PA cover for passengers only
+      totalPremiumAmount: this.premiumDetails.total,
+
+      // Policy details
+      insuredType: 'I',
+      ricbEmployee: 'N',
+      quotaHolderName: this.customerData.customer_name,
+      tpLiability: this.vehicleData.vehicleType === '1' ? 200000 : 500000,
+
+      // Vehicle details
+      imported: 'N',
+      model: this.vehicleData.modelCode,
+      monthYear: this.vehicleData.yearOfManufacture + '-01', // Format: YYYY-MM
+      cubicCapacity: parseInt(this.vehicleData.cc),
+      engineNo: this.vehicleData.engineNo,
+      chassisNo: this.vehicleData.chassisNo,
+      registrationNo: this.vehicleData.registrationNo,
+      vehicleType: parseInt(this.vehicleData.vehicleType),
+      fuelType: this.mapFuelType(this.vehicleData.fuelType),
+      passengerCapacity: parseInt(this.vehicleData.passengerCapacity),
+      weight: this.vehicleData.weight ? parseFloat(this.vehicleData.weight) : null,
+      purchaseDate: new Date(this.vehicleData.registrationDate).toISOString(),
+      registrationDate: new Date(this.vehicleData.registrationDate).toISOString(),
+      vehicleCategory: this.mapVehicleCategory(this.vehicleData.vehicleType)
+    };
+  }
+
   // SUCCESS ALERT
   async presentSuccessAlert(response: any) {
     const alert = await this.alertController.create({
@@ -615,15 +819,154 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       message: `Policy created successfully!<br><br><strong>Policy Serial No:</strong> ${response.serialNo}<br><strong>Policy ID:</strong> ${response.data?.id || 'N/A'}`,
       buttons: [
         {
-          text: 'OK',
+          text: 'View & Download Report',
           handler: () => {
-            // Reset form or navigate to policy list
+            this.viewAndDownloadReport(response.serialNo);
+          }
+        },
+        {
+          text: 'Close',
+          handler: () => {
             this.resetForm();
           }
         }
       ]
     });
     await alert.present();
+  }
+
+  // VIEW AND DOWNLOAD REPORT
+  async viewAndDownloadReport(serialNo: number) {
+    const loading = await this.loadingController.create({
+      message: 'Loading report...',
+      spinner: 'crescent'
+    });
+    await loading.present();
+
+    try {
+      const reportUrl = `https://apps.ricb.bt/san/report/mtp_cert_online.php?polNo=${serialNo}`;
+
+      await loading.dismiss();
+
+      // Display the report in a modal with iframe
+      await this.displayReportModal(reportUrl, serialNo);
+
+    } catch (error) {
+      await loading.dismiss();
+      console.error('Error loading report:', error);
+      await this.presentErrorAlert('Failed to load report. Please try again later.');
+    }
+  }
+
+  // DISPLAY REPORT MODAL
+  async displayReportModal(reportUrl: string, serialNo: number) {
+    const alert = await this.alertController.create({
+      header: 'Policy Report',
+      message: `
+        <div style="height: 400px; overflow-y: auto;">
+          <iframe src="${reportUrl}" style="width: 100%; height: 100%; border: none;"
+                  onload="this.style.opacity='1';"
+                  onerror="this.innerHTML='<p style=\\"text-align: center; padding: 20px;\\">Unable to load report. Please try downloading instead.</p>'"></iframe>
+        </div>
+      `,
+      buttons: [
+        {
+          text: 'Download PDF',
+          handler: () => {
+            this.downloadReport(reportUrl, serialNo);
+          }
+        },
+        {
+          text: 'Open in Browser',
+          handler: () => {
+            this.openInBrowser(reportUrl);
+          }
+        },
+        {
+          text: 'Close',
+          handler: () => {
+            this.resetForm();
+          }
+        }
+      ],
+      cssClass: 'report-modal'
+    });
+    await alert.present();
+
+    // Auto-download after a short delay to allow user to see the report first
+    setTimeout(() => {
+      this.downloadReport(reportUrl, serialNo);
+    }, 3000);
+  }
+
+  // DOWNLOAD REPORT
+  async downloadReport(reportUrl: string, serialNo: number) {
+    try {
+      // Check if we're in a Cordova/mobile environment
+      if ((window as any).cordova) {
+        // Use InAppBrowser for mobile
+        const browser = (window as any).cordova.InAppBrowser.open(
+          reportUrl,
+          '_system',
+          'location=yes,clearcache=yes,clearsessioncache=yes'
+        );
+      } else {
+        // For web, create a download link
+        const link = document.createElement('a');
+        link.href = reportUrl;
+        link.download = `policy_report_${serialNo}.pdf`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      // Show success message
+      const toast = await this.toastController.create({
+        message: 'Report download initiated',
+        duration: 2000,
+        position: 'bottom',
+        color: 'success'
+      });
+      await toast.present();
+
+    } catch (error) {
+      console.error('Error downloading report:', error);
+      await this.presentToast('Failed to download report. Opening in browser instead.');
+      // Fallback: open in browser
+      this.openInBrowser(reportUrl);
+    }
+  }
+
+  // OPEN IN BROWSER
+  async openInBrowser(reportUrl: string) {
+    try {
+      // Check if we're in a Cordova/mobile environment
+      if ((window as any).cordova) {
+        // Use InAppBrowser for mobile
+        const browser = (window as any).cordova.InAppBrowser.open(
+          reportUrl,
+          '_system',
+          'location=yes,clearcache=yes,clearsessioncache=yes'
+        );
+      } else {
+        // For web, open in new tab
+        window.open(reportUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      const toast = await this.toastController.create({
+        message: 'Report opened in browser',
+        duration: 2000,
+        position: 'bottom',
+        color: 'success'
+      });
+      await toast.present();
+
+    } catch (error) {
+      console.error('Error opening report in browser:', error);
+      await this.presentToast('Failed to open report. Please copy the URL manually.');
+    }
   }
 
   // ERROR ALERT
@@ -678,34 +1021,134 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
     };
   }
 
-  // UPDATED: Proceed to payment (now saves the policy)
+  // Store policy data for after payment
+  private pendingPolicyData: any = null;
+
+  // UPDATED: Proceed to payment (initiates payment flow)
   async proceedToPayment() {
     if (this.premiumCalculated) {
-      // Validation before saving
+      // Validation before payment
       const validation = this.validateVehicleData();
       if (!validation.isValid) {
         await this.presentToast('Please complete all required fields: ' + validation.errors.join(', '));
         return;
       }
 
-      // Show confirmation before saving
+      // Store policy data for after successful payment
+      this.pendingPolicyData = this.createPolicyData();
+
+      // Show payment confirmation
       const alert = await this.alertController.create({
-        header: 'Confirm Policy Creation',
-        message: `Are you sure you want to create this policy?<br><br><strong>Total Premium:</strong> BTN ${this.premiumDetails.total}<br><strong>Customer:</strong> ${this.customerData.name}`,
+        header: 'Confirm Payment',
+        message: `Are you sure you want to proceed with payment?<br><br><strong>Total Premium:</strong> BTN ${this.premiumDetails.total}<br><strong>Customer:</strong> ${this.customerData.customer_name}`,
         buttons: [
           {
             text: 'Cancel',
             role: 'cancel'
           },
           {
-            text: 'Create Policy',
+            text: 'Proceed to Payment',
             handler: () => {
-              this.savePolicy();
+              this.initiatePayment();
             }
           }
         ]
       });
       await alert.present();
+    }
+  }
+
+  // NEW: Initiate payment process
+  async initiatePayment() {
+    const loading = await this.loadingController.create({
+      message: 'Initiating payment...',
+      spinner: 'crescent'
+    });
+    await loading.present();
+
+    try {
+      const orderNo = Math.floor(1000000000 + Math.random() * 9000000000);
+
+      // Call sendARRequest to get bank list (no need to register payment yet)
+      const arResponse = await this.http.get<any>(
+        `http://localhost:8080/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
+      ).toPromise();
+
+      await loading.dismiss();
+
+      const finalCheckSum = arResponse[0].arresponse.toString();
+      const checkSumString = finalCheckSum.split('&');
+      const txnId = checkSumString[0].split('=');
+      const status = checkSumString[1].split('=');
+
+      if (status[1] === 'Success') {
+        const bankListString: string[] = checkSumString[2].split('=');
+        const bankList: string[] = bankListString[1].split('#');
+
+        // Navigate to payment page with parameters
+        this.navigateToPaymentPage(bankList, txnId[1], orderNo);
+      } else {
+        throw new Error('AR Request failed');
+      }
+
+    } catch (error: any) {
+      await loading.dismiss();
+      console.error('Error initiating payment:', error);
+
+      let errorMessage = 'Failed to initiate payment. Please try again.';
+      if (error.error?.message) {
+        errorMessage = error.error.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
+      await this.presentErrorAlert(errorMessage);
+    }
+  }
+
+  // NEW: Navigate to payment page
+  private navigateToPaymentPage(bankList: string[], transactionId: string, orderNo: number) {
+    // Store policy data in session storage for retrieval after payment
+    sessionStorage.setItem('pendingMTPPolicy', JSON.stringify(this.pendingPolicyData));
+
+    // Use Angular Router with NavigationExtras (same as life insurance)
+    let navigationExtras: NavigationExtras = {
+      queryParams: {
+        param: bankList,
+        txnId: transactionId,
+        orderNo: orderNo,
+        cidNo: this.cidNumber,
+        policyNo: this.pendingPolicyData.id,
+        // amount: this.premiumDetails.total,
+        amount: 1,
+        type: 'mtp'
+      }
+    };
+
+    this.router.navigate(['/dashboard/payment'], navigationExtras);
+  }
+
+  // NEW: Check if returning from successful payment
+  private checkPaymentReturn() {
+    // Check URL parameters for payment success
+    const urlParams = new URLSearchParams(window.location.search);
+    const success = urlParams.get('success');
+    const serialNo = urlParams.get('serialNo');
+    const transactionId = urlParams.get('transactionId');
+
+    if (success === 'true' && serialNo && transactionId) {
+      // Show success message and trigger report display
+      setTimeout(() => {
+        this.presentSuccessAlert({
+          success: true,
+          message: 'Policy created successfully after payment',
+          serialNo: parseInt(serialNo),
+          transactionId: transactionId
+        });
+      }, 1000);
+
+      // Clear URL parameters
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
   }
 }
