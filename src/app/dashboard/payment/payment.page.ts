@@ -657,14 +657,9 @@ export class PaymentPage implements OnInit {
       this.css = 'alert-error';
     }
 
-    const accountNo = this.paymentForm.get('accountNo').value;
-    this.updatePayment(
-      this.transactionId,
-      remitterBankId,
-      accountNo,
-      debitAuthCode
-    );
-
+    this.accountMTP = this.paymentForm.get('accountNo').value;
+    this.remitterBankIdMTP = remitterBankId;
+    this.debtorCodeMTP = debitAuthCode
     // Create MTP policy after successful payment
     if (debitAuthCode === '00' && this.policyType === 'mtp' && paymentData) {
       this.createMTPPolicy(paymentData);
@@ -672,6 +667,10 @@ export class PaymentPage implements OnInit {
       this.presentAlert();
     }
   }
+
+  accountMTP
+  remitterBankIdMTP
+  debtorCodeMTP
   updatePayment(transactionId, remitterBankId, bankAccountNo, debitAuthCode) {
     this.dataService
       .updatePaymentDetails(
@@ -793,9 +792,15 @@ export class PaymentPage implements OnInit {
           lifePaymentRequestBody
         )
         .toPromise();
-
+this.accountMTP = this.paymentForm.get('accountNo').value;
+    this.remitterBankIdMTP
       console.log('Payment record inserted:', paymentRecordResponse);
-
+ this.updatePayment(
+      this.transactionId,
+      this.remitterBankIdMTP,
+      this.accountMTP,
+      this.debtorCodeMTP
+    );
       // Update policy data with actual payment information
       const finalPolicyData = {
         ...policyData,
