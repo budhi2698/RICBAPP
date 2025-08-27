@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button color="light" (click)="back()">
+        <ion-icon slot="start" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>MyRICB</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <div>
+    <ion-card class="no-shadow">
+      <ion-item>
+        <p><strong> Your Chosen OTIP Plan </strong></p>
+      </ion-item>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label class="ion-text-wrap">Plan description</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{desc}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Premium</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{premium}}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">Sum Insured (USD $)</ion-label>
+            <ion-label class="ion-text-wrap" slot="end">{{suminsured}}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+      <ion-row>
+        <ion-col>
+          <ion-button size="large" expand="block" (click)="confirmPayment()">
+            <ion-icon name="cash-outline"></ion-icon>
+            <div>&nbsp;Pay Now</div>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+  </div>
+
+</ion-content>

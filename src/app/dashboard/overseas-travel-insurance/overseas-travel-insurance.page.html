@@ -40,16 +40,16 @@
             <ion-label class="ion-text-wrap"  position="stacked"><strong>Passport No :</strong></ion-label>
             <ion-input [(ngModel)]="passport" formControlName="passport" name="passport" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['passport'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['passport'].errors['required']">
             Passport No. is required.
-          </span>
+          </span> -->
           <ion-item lines="none">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Expiry Date :</strong></ion-label>
             <ion-input type="date" [min]="today" [(ngModel)]="expiry_dt" formControlName="expiry_dt" name="expiry_dt" align="right" displayFormat="MM/DD/YYYY"  placeholder="Month/Date/Year"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['expiry_dt'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['expiry_dt'].errors['required']">
             Passport expiry date is required.
-          </span>
+          </span> -->
           <ion-item lines="none">
             <ion-label class="ion-text-wrap" slot="start"><strong>Origin Country :</strong></ion-label>
             <ion-label class="ion-text-wrap" class="text-right">Bhutan</ion-label>
@@ -60,24 +60,24 @@
               <ion-select-option *ngFor="let country of countries" value="{{ country.country_code}}">
                 {{ country.country_name }}
               </ion-select-option>
-              <ion-select-option>
+              <!-- <ion-select-option>
                 --select--
-              </ion-select-option>
-              <ion-select-option>
+              </ion-select-option> -->
+              <!-- <ion-select-option>
                 Bhutan
-              </ion-select-option>
+              </ion-select-option> -->
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['country'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['country'].errors['required']">
             Country is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Place of Visit :</strong></ion-label>
             <ion-input [(ngModel)]="place" formControlName="place" name="place" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['place'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['place'].errors['required']">
             Place of visit is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Purpose of Visit :</strong></ion-label>
             <ion-select [(ngModel)]="purpose" formControlName="purpose" (ionChange)="purposeEvent()">
@@ -88,9 +88,9 @@
               <ion-select-option value="Others">Others</ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['purpose'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['purpose'].errors['required']">
             Purpose of visit is required.
-          </span>
+          </span> -->
           <ion-item *ngIf="othersFlag" lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Please Specify :</strong></ion-label>
             <ion-input type="text" [(ngModel)]="remarks" formControlName="remarks" name="remarks" align="right" placeholder="Purpose"></ion-input>
@@ -99,16 +99,16 @@
             <ion-label position="stacked" class="ion-text-wrap" ><strong>Travel Date :</strong></ion-label>
             <ion-input type="date" [min]="today" [(ngModel)]="traveldate" formControlName="traveldate" name="traveldate" align="right" displayFormat="MM/DD/YYYY"  placeholder="Month/Date/Year"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['traveldate'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['traveldate'].errors['required']">
             Travel Date is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Return Date</strong></ion-label>
             <ion-input type="date" [min]="today" [(ngModel)]="returndate" formControlName="returndate" name="returndate"  align="right" displayFormat="MM/DD/YYYY"  placeholder="Month/Date/Year" (ionChange)="daysDiff()"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['returndate'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['returndate'].errors['required']">
             Return date is required.
-          </span>
+          </span> -->
           <ion-item lines="none">
             <ion-label position="stacked" class="ion-text-wrap"><strong>No. Of Days :</strong></ion-label>
             <!-- <ion-label class="ion-text-wrap" slot="end">{{noOfDays}}</ion-label> -->
@@ -129,9 +129,9 @@
             <ion-label position="stacked" class="ion-text-wrap"><strong>Nominee</strong></ion-label>
             <ion-input [(ngModel)]="nominee" formControlName="nominee" name="nominee" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['nominee'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['nominee'].errors['required']">
             Nominee name is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Gender</strong></ion-label>
             <ion-select [(ngModel)]="gender" formControlName="gender">
@@ -139,44 +139,44 @@
               <ion-select-option  value="F">Female</ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['gender'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['gender'].errors['required']">
             Gender is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>CID No.</strong></ion-label>
             <ion-input [(ngModel)]="nomineecid" formControlName="nomineecid" name="nomineecid" type="number"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['nomineecid'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['nomineecid'].errors['required']">
             Nominee CID is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>DOB</strong></ion-label>
             <ion-input type="date" [(ngModel)]="ndob" formControlName="ndob" name="ndob" align="right" displayFormat="MM/DD/YYYY"  placeholder="Month/Date/Year"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['ndob'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['ndob'].errors['required']">
             DOB of Nominee is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Contact No.</strong></ion-label>
             <ion-input [(ngModel)]="contact" formControlName="contact" name="contact" type="number"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['contact'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['contact'].errors['required']">
             Contact No. of Nominee is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Address</strong></ion-label>
             <ion-input [(ngModel)]="address" formControlName="address" name="address" type="text"></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['contact'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['contact'].errors['required']">
             Address of Nominee is required.
-          </span>
+          </span> -->
           <ion-item lines="none" class="mb-3">
             <ion-label position="stacked" class="ion-text-wrap"><strong>Relation</strong></ion-label>
             <ion-input [(ngModel)]="relation" formControlName="relation" name="relation" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['relation'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['relation'].errors['required']">
             Relation is required.
-          </span>
+          </span> -->
           <ion-item lines="none"  no-padding class="custom-checkbox">
             <ion-label class="ion-text-wrap"><strong>I here by declare that</strong></ion-label>
             <ion-checkbox slot="start" name="declaration" [(ngModel)]="declaration" formControlName="declaration" checked="true" required></ion-checkbox>
@@ -190,16 +190,16 @@
               <!-- <li>I do not have any pre-existing diseases.</li> -->
             </ol>
           </span>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['declaration'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['declaration'].errors['required']">
             Required
-          </span>
+          </span> -->
           <ion-item no-lines  no-padding class="custom-checkbox">
             <ion-label class="ion-text-wrap"><strong>I agree <a (click)="openTerms()">Terms and Conditions</a></strong></ion-label>
             <ion-checkbox slot="start" name="agree" [(ngModel)]="agree" formControlName="agree" checked="true" required></ion-checkbox>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl['agree'].errors['required']">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl['agree'].errors['required']">
             Required
-          </span>
+          </span> -->
 
         </ion-list>
       </ion-card-content>

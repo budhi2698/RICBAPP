@@ -80,18 +80,21 @@ export class OverseasTravelInsurancePage implements OnInit {
     private formBuilder: FormBuilder,
     ) {
       this.policyNumbers = this.dataService.getData();
+      this.dob = this.policyNumbers[0].DOB;
+
       console.log(this.policyNumbers)
      }
 
   ngOnInit() {
+        this.createForm();
     this.othersFlag = false;
-    this.createForm();
+    this.getCountry();
     this.route.queryParams.subscribe((params:any) => {
     // this.param = params.param;
     this.cidNo = params.cid;
     this.policyType = params.type;
     this.country = params.country;
-    this.dob = params.dob;
+    // this.dob = params.dob;
     this.traveldate = params.tdate;
     this.returndate = params.rdate;
     this.now=Date.now();
@@ -102,6 +105,7 @@ export class OverseasTravelInsurancePage implements OnInit {
     const response = JSON.parse(this.param);
     // this.policyNumbers = JSON.parse(this.param);
     this.dob = response[0].DOB;
+    console.log(this.dob)
     this.pCIDNo =  response[0].CITIZEN_ID;
     this.customerName = response[0].CUSTOMER_NAME;
   }
@@ -196,8 +200,8 @@ export class OverseasTravelInsurancePage implements OnInit {
   getCountry(){
 
     this.dataService.getCountry().subscribe((res:any) => {
-      const response = JSON.parse(res.data);
-      this.countries = JSON.parse(res.data);
+      const response = res;
+      this.countries = response;
 
     });
   }
@@ -234,13 +238,14 @@ export class OverseasTravelInsurancePage implements OnInit {
     const bdate = new Date(this.dob);
     const tdate = new Date(this.traveldate);
     const rdate = new Date(this.returndate);
-
+      console.log(bdate);
+      console.log(this.dob);
     let daysDiff=Math.abs(rdate.getTime() - tdate.getTime() );
     let days=Math.floor((daysDiff / (24 * 3600 * 1000))) + 1;
 
     let timeDiff = Math.abs(Date.now() - bdate.getTime() );
     let age = Math.floor((timeDiff / (1000 * 3600 * 24))/365.25);
-
+    console.log(age)
     const cidNo = this.cidNo;
     const country = this.country;
 
@@ -272,22 +277,6 @@ export class OverseasTravelInsurancePage implements OnInit {
       });
     }
     }
-    // else if(country=== "JP"){
-    //   if(days > 60 && age > 60){
-    //     this.status = 'ALERT!';
-    //     this.message = 'Medical Reports are required, kindly visit our nearest office.';
-    //     this.css = 'alert-warning';
-    //     this.pdfViewFlag = false;
-    //     this.presentAlertOTIP();
-    //     this.hideLoader();
-    //   }else{
-    //   this.dataService.choosePlanJp(age,days,cidNo).then(res => {
-    //     const response = JSON.parse(res.data);
-    //     this.plans = JSON.parse(res.data);
-    //     this.hideLoader();
-    //   });
-    // }
-    // }
     else if(country==="AF"|| country==="AM"|| country==="AZ"|| country==="BH"|| country==="BD"|| country==="BT"||country==="BN"||
     country==="KH"||country==="CN"||country==="CY"||country==="GE"||country==="IN"||country==="ID"||country==="IR"||country==="IQ"||
     country==="IL"||country==="JO"||country==="KZ"||country==="KP"||country==="KR"||country==="KW"||country==="KG"||country==="LA"||
@@ -303,8 +292,10 @@ export class OverseasTravelInsurancePage implements OnInit {
         this.hideLoader();
       }else{
       this.dataService.choosePlanAsian(age,days,cidNo).subscribe((res:any) => {
-        const response = JSON.parse(res.data);
-        this.plans = JSON.parse(res.data);
+        // const response = JSON.parse(res.data);
+        console.log("hiiiiiiiii")
+        this.pdfViewFlag = true;
+        this.plans = res;
         this.hideLoader();
       });
     }
@@ -320,8 +311,8 @@ export class OverseasTravelInsurancePage implements OnInit {
         console.log(age);
         console.log(days);
       this.dataService.choosePlanAll(age,days).subscribe((res:any) => {
-        const response = JSON.parse(res.data);
-        this.plans = JSON.parse(res.data);
+        // const response = JSON.parse(res.data);
+        this.plans =res;
         this.hideLoader();
       });
     }

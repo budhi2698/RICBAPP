@@ -35,15 +35,25 @@ export class SignUpPage implements OnInit {
   }
 
   createForm() {
-    this.registrationForm = this.formBuilder.group({
-      name: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(8), Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{7,}')]],
-      mobileNo: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(8), Validators.pattern('[0-9]*')]],
-      email: ['', [Validators.required, Validators.email]],
-      cidNo: ['', Validators.required],
-      otp: ['', Validators.required]
-    });
-  }
+  this.registrationForm = this.formBuilder.group({
+    name: ['', Validators.required],
+    password: ['', [
+      Validators.required,
+      Validators.minLength(4),
+      Validators.maxLength(4),
+      Validators.pattern(/^[0-9]{4}$/) // Exactly 4 digits only
+    ]],
+    mobileNo: ['', [
+      Validators.required,
+      Validators.minLength(8),
+      Validators.maxLength(8),
+      Validators.pattern(/^[0-9]{8}$/)
+    ]],
+    email: ['', [Validators.required, Validators.email]],
+    cidNo: ['', Validators.required],
+    otp: ['', Validators.required]
+  });
+}
 
   sendOtp(){
     this.load = true;

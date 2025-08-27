@@ -131,6 +131,10 @@ const routes: Routes = [
   {
     path: 'new-third-party-motor-insurance',
     loadChildren: () => import('./new-third-party-motor-insurance/new-third-party-motor-insurance.module').then( m => m.NewThirdPartyMotorInsurancePageModule)
+  },
+  {
+    path: 'overseas-travel-choose-plan',
+    loadChildren: () => import('./overseas-travel-insurance/overseas-travel-choose-plan/overseas-travel-choose-plan.module').then( m => m.OverseasTravelChoosePlanPageModule)
   }
 
 ];

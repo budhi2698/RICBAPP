@@ -1,0 +1,214 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
+import { AlertController, LoadingController, NavController, PopoverController } from '@ionic/angular';
+import { DataService } from 'src/app/core/data.service';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-create-new-customer-others',
+  templateUrl: './create-new-customer-others.page.html',
+  styleUrls: ['./create-new-customer-others.page.scss'],
+})
+export class CreateNewCustomerOthersPage implements OnInit {
+  cidNo:any;
+  loading: any;
+  name:any;
+  dob:any;
+  address:any;
+  users: any;
+  status: string;
+  message: string;
+  css: string;
+  mobile:any;
+  email:any;
+  titles: [] = [];
+  mstatus: [] = [];
+  contactType: [] = [];
+  fname: any;
+  mname: any;
+  lname: any;
+  title: any;
+  gender: any;
+  marital: any;
+  contact_type: any;
+  perAddress: any;
+  preAddress: any;
+  custForm: FormGroup;
+  isSubmitted = false;
+  passport : any;
+  policyNumbers: [];
+  remitterCid:any;
+  
+  constructor(private navCtrl: NavController,
+    private popoverController: PopoverController,
+    private loadingCtrl: LoadingController,
+    private alertCtrl: AlertController,
+    private route: ActivatedRoute,
+    private dataService: DataService,
+    private router: Router,
+    private http: HttpClient,
+    private formBuilder: FormBuilder,) { }
+
+  ngOnInit() {
+    this.cidNo = sessionStorage.getItem('cid');
+    this.remitterCid = sessionStorage.getItem('remitterCid');
+    this.createForm();
+    this.getTitle();
+    this.getMstatus();
+    this.getContactType();
+  }
+  get errorControl() {
+    return this.custForm.controls;
+  }
+
+  createForm() {
+    this.custForm = this.formBuilder.group({
+      title: ['', Validators.required],
+      name: ['', Validators.required],
+      mobile: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(8), Validators.pattern('[0-9]*')]],
+      email: ['', [Validators.required, Validators.email]],
+      dob: ['', Validators.required],
+      gender: ['', Validators.required],
+      marital: ['', Validators.required],
+      contact_type: ['', Validators.required],
+      perAddress: ['', Validators.required],
+      preAddress: ['', Validators.required],
+    });
+  }
+  getTitle(){
+    this.dataService.getTitle().then(res => {
+      const response = JSON.parse(res.data);
+      this.titles = JSON.parse(res.data);
+
+    });
+  }
+  getMstatus(){
+    this.dataService.getMstatus().then(res => {
+      const response = JSON.parse(res.data);
+      this.mstatus = JSON.parse(res.data);
+
+    });
+  }
+  getContactType(){
+    this.dataService.getContactType().then(res => {
+      const response = JSON.parse(res.data);
+      this.contactType = JSON.parse(res.data);
+
+    });
+  }
+  
+  submit(name,mobile,email){
+    this.isSubmitted = true;
+    if (!this.custForm.valid) {
+      console.log('Please provide all the required values!')
+      return false;
+    } else { 
+    const data= {
+      cid: this.cidNo,
+      dob: this.dob,
+      mobile: this.mobile,
+      email:this.email,
+      name:this.name,
+      gender: this.gender,
+      marital: this.marital,
+      contact_type: this.contact_type,
+      perAddress: this.perAddress,
+      preAddress: this.preAddress,
+      title: this.title
+
+     };
+    console.log(this.passport);
+    console.log(this.dob);
+    console.log(this.address);
+    this.presentLoading();
+
+    this.http.post('http://apps.ricb.com.bt/MyRICBapi/createNewCustomerOthers.php', JSON.stringify(data),{}).subscribe((response: any) => {
+     console.log(response);
+    
+});
+    this.message = 'Registration successful';
+    this.css = 'alert-success';
+    this.status = 'Success';
+    this.presentAlertCust();
+    this.hideLoader();
+    // this.router.navigate(['/dashboard/general-insurance-type']);
+}
+}
+presentLoading() {
+  this.loading = this.loadingCtrl.create({
+    message: 'Please wait, loading details',
+    spinner: 'bubbles'
+  }).then((res) => {
+    res.present();
+    res.onDidDismiss().then((dis) => {});
+  });
+}
+
+hideLoader() {
+  setTimeout(() => {
+    this.loadingCtrl.dismiss();
+  }, 2000);
+}
+
+back() {
+  //this.navCtrl.navigateForward('/dashboard');
+  let navigationExtras: NavigationExtras = {
+    queryParams: {      
+      cid: this.cidNo,
+    }
+  };
+  this.router.navigate(['/dashboard/general-insurance-type'], navigationExtras);
+}
+
+async presentAlert() {
+  const alert = await this.alertCtrl.create({
+  header: this.status.toUpperCase(),
+  message: this.message,
+  cssClass: this.css,
+  buttons: ['OK']
+});
+  await alert.present();
+}
+
+async presentAlertCust() {
+  const alert = await this.alertCtrl.create({
+  header: this.status.toUpperCase(),
+  message: this.message,
+  cssClass: this.css,
+  buttons: [
+    {
+      text: 'Ok',
+      handler: () => {
+        this.presentLoading();
+        this.dataService.getOtipCustomerDetail(this.cidNo).then(response => {
+        console.log(response);
+        this.policyNumbers = response.data;
+        const res = JSON.parse(response.data);
+        this.hideLoader();
+
+        let navigationExtras: NavigationExtras = {
+            queryParams: {
+              param: this.policyNumbers,
+              cid: this.cidNo,
+              type: 'otip',
+              remitterCid: this.remitterCid
+            }
+          };
+          this.router.navigate(['/dashboard/overseas-travel-insurance'], navigationExtras);
+      }).catch(error => {
+        console.error(error);
+        this.hideLoader();
+        this.status = 'Error';
+        this.message = 'Problem occurred while fetching data. Please try again later';
+        this.css = 'alert-error';
+        this.presentAlert();
+      });
+      }
+    },
+  ],
+});
+  await alert.present();
+}
+
+}

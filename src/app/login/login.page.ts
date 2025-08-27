@@ -78,7 +78,7 @@ export class LoginPage implements OnInit {
   }
 
   login(){
-    this.navCtrl.navigateForward('/dashboard');
+    // this.navCtrl.navigateForward('/dashboard');
     localStorage.setItem('cid', this.loginForm.get('cidNo').value);
 
     if(this.loginForm.invalid){
@@ -89,6 +89,7 @@ export class LoginPage implements OnInit {
       const password = this.loginForm.get('password').value;
       this.dataService.userProfile(cidNo).subscribe((res:any) => {
         const response = res;
+        localStorage.setItem("mobile", res[0].mobile)
         if(response.length > 0){
           this.authService.validateLogin(cidNo, password).subscribe((res:any) => {
             const response = res;

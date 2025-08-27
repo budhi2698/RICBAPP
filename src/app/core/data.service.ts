@@ -114,7 +114,7 @@ export class DataService {
 
   userProfile(cidNo: any): any {
     // const url = `${API_URL}/getUserprofile/${cidNo}`;
-    const url = `${LocalApiUrl}/insurance/getUserprofile?cidNo=${cidNo}`;
+    const url = `${LocalApiUrl}/ricb/userprofile?cidNo=${cidNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, this.httpOptions);
   }

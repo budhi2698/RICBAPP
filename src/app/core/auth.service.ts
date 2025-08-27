@@ -29,7 +29,7 @@ export class AuthService {
 
   validateLogin(userid: any, password: any) {
     return this.http
-      .get(`${LocalApiUrl}/validatePassword?cidNo=${userid}&password=${password}`, this.httpOptions);
+      .get(`${LocalApiUrl}/ricb/validatePassword?cidNo=${userid}&password=${password}`, this.httpOptions);
   }
 
   getAuthenticatedUser() {
