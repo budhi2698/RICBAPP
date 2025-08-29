@@ -114,9 +114,10 @@ export class OverseasTravelInsurancePage implements OnInit {
   console.log('cidNo',this.cidNo);
   console.log(this.customerName);
   console.log('remitterCid',this.remitterCid);
+  console.log(this.dob);
 
   if(this.dob == null ){
-    // this.updatedob();
+    this.updatedob();
   }else{
     this.getCountry();
   }

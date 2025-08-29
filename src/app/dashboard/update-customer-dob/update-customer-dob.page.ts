@@ -32,7 +32,7 @@ export class UpdateCustomerDobPage implements OnInit {
   ) { }
 
   ngOnInit() {
-   this.cidNo= sessionStorage.getItem('cidNo');
+   this.cidNo= localStorage.getItem('cid');
   }
   updateDob(){
     const data= {

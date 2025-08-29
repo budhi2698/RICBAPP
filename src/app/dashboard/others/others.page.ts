@@ -328,7 +328,7 @@ export class OthersPage implements OnInit {
         });
       }else if(type === 'ruralLife'){
         console.log(this.uwYear);
-        this.dataService.getRuralDtl(this.cidNo,this.uwYear).subscribe((res:any) => {
+        this.dataService.getRuralDtl(this.cidNo).subscribe((res:any) => {
           console.log(res);
           const response = res;
           console.log(response);

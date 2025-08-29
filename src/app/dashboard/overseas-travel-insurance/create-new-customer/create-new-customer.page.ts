@@ -4,9 +4,9 @@ import { AlertController, LoadingController, NavController, PopoverController } 
 import { DataService } from 'src/app/core/data.service';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { PopoverComponent } from 'src/app/component/popover/popover.component';
 import { REPORT_URL } from 'src/app/app.constants';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { PopoverPage } from 'src/app/component/popover/popover.page';
 
 @Component({
   selector: 'app-create-new-customer',
@@ -25,9 +25,9 @@ export class CreateNewCustomerPage implements OnInit {
   css: string;
   mobile:any;
   email:any;
-  titles: [] = [];
-  mstatus: [] = [];
-  contactType: [] = [];
+  titles: any[] = [];
+  mstatus: any[] = [];
+  contactType: any[] = [];
   fname: any;
   mname: any;
   lname: any;
@@ -59,17 +59,18 @@ export class CreateNewCustomerPage implements OnInit {
     this.remitterCid = sessionStorage.getItem('remitterCid');
     this.getUserProfile();
     this.createForm();
-    
+
   }
 
   getUserProfile(){
     this.presentLoading();
-    this.dataService.getUserProfile(this.cidNo).then(response => {
+    this.dataService.getUserProfile(this.cidNo).subscribe((response:any) => {
       console.log(response);
-      this.users = JSON.parse(response.data);
+      this.users = response;
+      console.log(this.users)
       this.name = response[0].name;
-      this.mobile = response[0].mobile; 
-      this.email = response[0].email; 
+      this.mobile = response[0].mobile;
+      this.email = response[0].email;
     });
     this.getTitle();
     this.getMstatus();
@@ -95,67 +96,66 @@ export class CreateNewCustomerPage implements OnInit {
     });
   }
   getTitle(){
-    this.dataService.getTitle().then(res => {
-      const response = JSON.parse(res.data);
-      this.titles = JSON.parse(res.data);
+    this.dataService.getTitle().subscribe((res:any) => {
+      this.titles = res;
 
     });
   }
   getMstatus(){
-    this.dataService.getMstatus().then(res => {
-      const response = JSON.parse(res.data);
-      this.mstatus = JSON.parse(res.data);
-
+    this.dataService.getMstatus().subscribe((res:any) => {
+      this.mstatus = res;
     });
   }
   getContactType(){
-    this.dataService.getContactType().then(res => {
-      const response = JSON.parse(res.data);
-      this.contactType = JSON.parse(res.data);
-
+    this.dataService.getContactType().subscribe((res:any) => {
+      this.contactType = res;
     });
   }
-  
-  submit(name,mobile,email){
+
+ submit(name: string, mobile: string, email: string): boolean {
     this.isSubmitted = true;
     if (!this.custForm.valid) {
-      console.log('Please provide all the required values!')
-      return false;
-    } else { 
-    const data= {
-      cid: this.cidNo,
-      name: name,
-      dob: this.dob,
-      mobile: mobile,
-      email:email,
-      fname: this.fname,
-      mname: this.mname,
-      lname: this.lname,
-      gender: this.gender,
-      marital: this.marital,
-      contact_type: this.contact_type,
-      perAddress: this.perAddress,
-      preAddress: this.preAddress,
-      title: this.title
+        console.log('Please provide all the required values!');
+        return false;
+    } else {
+        const data = {
+            cid: this.cidNo,
+            name: name,
+            dob: this.dob,
+            mobile: mobile,
+            email: email,
+            fname: this.fname,
+            mname: this.mname,
+            lname: this.lname,
+            gender: this.gender,
+            marital: this.marital,
+            contact_type: this.contact_type,
+            perAddress: this.perAddress,
+            preAddress: this.preAddress,
+            title: this.title
+        };
 
-     };
-    console.log(this.cidNo);
-    console.log(name);
-    console.log(this.dob);
-    console.log(mobile);
-    console.log(email);
-    console.log(this.address);
-    this.presentLoading();
+        console.log(this.cidNo);
+        console.log(name);
+        console.log(this.dob);
+        console.log(mobile);
+        console.log(email);
+        console.log(this.address);
 
-    this.http.post('http://apps.ricb.com.bt/MyRICBapi/createNewCustomer.php', JSON.stringify(data),{}).subscribe((response: any) => {
-     console.log(response);
-});
-    this.message = 'Registration successful';
-    this.css = 'alert-success';
-    this.status = 'Success';
-    this.presentAlertCust();
-    this.hideLoader();
-}
+        this.presentLoading();
+
+        this.http.post('http://apps.ricb.com.bt/MyRICBapi/createNewCustomer.php', JSON.stringify(data), {})
+            .subscribe((response: any) => {
+                console.log(response);
+                this.message = 'Registration successful';
+                this.css = 'alert-success';
+                this.status = 'Success';
+                this.presentAlertCust();
+                this.hideLoader();
+            });
+
+        return true; // Added explicit return for success case
+    }
 }
 presentLoading() {
   this.loading = this.loadingCtrl.create({
@@ -176,7 +176,7 @@ hideLoader() {
 back() {
   //this.navCtrl.navigateForward('/dashboard');
   let navigationExtras: NavigationExtras = {
-    queryParams: {      
+    queryParams: {
       cid: this.cidNo,
     }
   };
@@ -203,7 +203,7 @@ async presentAlertCust() {
       text: 'Ok',
       handler: () => {
         this.presentLoading();
-        this.dataService.getOtipCustomerDetail(this.cidNo).then(response => {
+        this.dataService.getOtipCustomerDetail(this.cidNo).subscribe((response:any) => {
         console.log(response);
         this.policyNumbers = response.data;
         const res = JSON.parse(response.data);
@@ -218,7 +218,7 @@ async presentAlertCust() {
             }
           };
           this.router.navigate(['/dashboard/overseas-travel-insurance'], navigationExtras);
-      }).catch(error => {
+      }),(error => {
         console.error(error);
         this.hideLoader();
         this.status = 'Error';
@@ -232,5 +232,17 @@ async presentAlertCust() {
 });
   await alert.present();
 }
+
+//popOver
+    async openPopover(ev: any) {
+      const popover = await this.popoverController.create({
+        component: PopoverPage,
+        event: ev,
+        translucent: true,
+        mode: 'ios',
+        showBackdrop: false,
+      });
+      return await popover.present();
+    }
 
 }

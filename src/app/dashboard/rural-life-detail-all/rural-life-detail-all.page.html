@@ -1,86 +1,98 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start">
-      <ion-back-button color="light" >
-
-      </ion-back-button>
+      <ion-back-button color="light"></ion-back-button>
     </ion-buttons>
-    <ion-title>MyRICB</ion-title>
+    <ion-title class="ion-text-center">Rural Life Insurance</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="openPopover($event)"><ion-icon style="color: white;" name="ellipsis-vertical-outline"></ion-icon></ion-button>
+      <ion-button (click)="openPopover($event)">
+        <ion-icon name="ellipsis-vertical-outline" color="light"></ion-icon>
+      </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <div *ngFor="let policy of policys">
-    <!-- <div> -->
-    <ion-card class="no-shadow">
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="form-section">
+
+    <ion-card class="form-card">
       <ion-card-content>
-        <ion-list lines="none">
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>Dzongkhag :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.DZONG_NAME}}</ion-label> -->
-            <ion-label class="ion-text-wrap" class="text-right">{{policy.DZONG_NAME}}</ion-label>
+        <div class="form-section ion-margin-top">
+        <ion-grid class="info-grid">
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="compact-item">
+                <ion-label>Household No: </ion-label>
+                <ion-text class="ion-text-end">{{ householdNumber }}</ion-text>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="compact-item">
+                <ion-label>Total Members: </ion-label>
+                <ion-text class="ion-text-end">{{ noOfEligibleMembers }}</ion-text>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="compact-item">
+                <ion-label>CID No: </ion-label>
+                <ion-text class="ion-text-end">{{ cidNo }}</ion-text>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-item lines="none" class="compact-item">
+                <ion-label>Payable Premium: </ion-label>
+                <ion-text class="ion-text-end">{{ amountToPay }}</ion-text>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        <ion-item class="form-field" *ngIf="!paidStatus">
+        <ion-label position="stacked">Contact Person's Name</ion-label>
+        <ion-input [(ngModel)]="contactPersonName"
+                  [readonly]="paymentType === 'RuralSelf'"
+                  type="text"
+                  placeholder="Enter contact person's name">
+                  </ion-input>
           </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>Gewog :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.GEWOG_NAME}}</ion-label> -->
-            <ion-label class="ion-text-wrap"  class="text-right">{{policy.GEWOG_NAME}}</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>Village :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.VILLAGE}}</ion-label> -->
-            <ion-label class="ion-text-wrap" class="text-right">{{policy.VILLAGE}}</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>House No :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.PERMANENT_HOUSE_NO}}</ion-label> -->
-            <ion-label class="ion-text-wrap"  class="text-right">{{policy.PERMANENT_HOUSE_NO}}</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>Total Members :</strong></ion-label>
-            <ion-label class="ion-text-wrap"  class="text-right">
-              <ion-button size="medium" color="secondary" (click)="openModal(policy.HOH_CID)">
-                {{policy.TOTALMEMBERS}} &nbsp;
-                <ion-icon name="eye-outline"></ion-icon>
-                <div>&nbsp;View</div>
-              </ion-button>
-              <!-- <ion-button size="medium" color="secondary" (click)="openModal(policy.HOH_CID)">
-                {{policy.TOTALMEMBERS}} -->
 
-                <ion-chip color="secondary" (click)="openModal('')"> <ion-icon name="eye-outline"></ion-icon> <p>view</p></ion-chip>
-              <!-- </ion-button> -->
-
-            </ion-label>
-
+          <ion-item class="form-field" *ngIf="!paidStatus">
+            <ion-label position="stacked">Contact No</ion-label>
+            <ion-input [(ngModel)]="contactNo"
+                      [readonly]="paymentType === 'RuralSelf'"
+                      type="number"
+                      placeholder="Enter contact person's no">
+            </ion-input>
           </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap"  slot="start"><strong>Head of Household:</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.HOH}}</ion-label> -->
-            <ion-label class="ion-text-wrap" class="text-right">{{policy.HOH}}</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>CID No :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap" slot="end">{{policy.HOH_CID}}</ion-label> -->
-            <ion-label class="ion-text-wrap" class="text-right">{{policy.HOH_CID}}</ion-label>
-          </ion-item>
-          <ion-item>
-            <ion-label class="ion-text-wrap" slot="start"><strong>Total Premium :</strong></ion-label>
-            <!-- <ion-label class="ion-text-wrap"  slot="end">Nu.{{policy.TOTALPREMIUM}}</ion-label> -->
-            <ion-label class="ion-text-wrap"  class="text-right">Nu.{{policy.TOTALPREMIUM}}</ion-label>
-          </ion-item>
-        </ion-list>
+      </div>
       </ion-card-content>
-      <ion-row>
-        <ion-col>
-          <ion-button size="large" expand="block" (click)="checkpaidstatus()">
-            <ion-icon name="cash-outline"></ion-icon>
-            <div>&nbsp;Pay Now</div>
-          </ion-button>
-        </ion-col>
-      </ion-row>
     </ion-card>
+    <div class="action-buttons" *ngIf="!paidStatus">
+      <ion-button expand="block" shape="round" (click)="confirmPayment()" class="payment-btn">
+        <ion-icon name="payment-outline" slot="start"></ion-icon>
+        Pay Now
+      </ion-button>
+    </div>
+    <div *ngIf="paidStatus" class="ion-text-center ion-margin-top">
+      <ion-card color="light">
+        <ion-card-content>
+          <ion-button color="primary" (click)="viewAndDownloadReport(policySerial)">
+            <ion-icon name="document-text-outline" slot="start"></ion-icon>
+            Generate Policy Certificate
+          </ion-button>
+          <div style="display: flex; align-items: center; justify-content: center;">
+            <ion-icon name="checkmark-circle-outline" color="success" style="font-size: 24px; margin-right: 8px;"></ion-icon>
+            <strong class="ion-text-wrap">Rural Life Insurance premium is already paid.</strong>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
   </div>
 
 </ion-content>

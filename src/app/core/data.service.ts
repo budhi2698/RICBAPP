@@ -203,15 +203,15 @@ export class DataService {
   getCountry() {
     return this.http.get(`${API_URL}/getcountry`, {});
   }
-  // getTitle(){
-  //   return this.http.get(`${API_URL}/gettitle`, {}, {});
-  // }
-  // getMstatus(){
-  //   return this.http.get(`${API_URL}/getMstatus`, {}, {});
-  // }
-  // getContactType(){
-  //   return this.http.get(`${API_URL}/getContactType`, {}, {});
-  // }
+  getTitle(){
+    return this.http.get(`${API_URL}/gettitle`, {});
+  }
+  getMstatus(){
+    return this.http.get(`${API_URL}/getMstatus`, {});
+  }
+  getContactType(){
+    return this.http.get(`${API_URL}/getContactType`, {});
+  }
   choosePlan(age: any, days: any, cidNo: any) {
     const url = `${API_URL}/getotipplan?age=${age}&days=${days}&cidNo=${cidNo}`;
     const requestUrl = encodeURI(url);
@@ -257,10 +257,20 @@ export class DataService {
     return this.http.get(requestUrl, {});
   }
 
-  getRuralDtl(cidNo: any, uwYear: any) {
-    const url = `${API_URL}/getrurallife?cidNo=${cidNo}&uwYear=${uwYear}`;
+  getRuralDtl(cidNo: any) {
+    const url = `https://apps.ricb.bt/rliHouseholdDetails.php?cid=${cidNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
+  }
+
+    getPaidStatus(householdNumber: any) {
+    const url = `${API_URL}/getPaidStatus?householdNumber=${householdNumber}`;
+    const requestUrl = encodeURI(url);
+    return this.http.get(requestUrl, {});
+  }
+
+      getRLIPrem() {
+    return this.http.get(`${API_URL}/getRLIprem`, {});
   }
 
   checkRuralLifePayment(serialNo: any) {
@@ -433,7 +443,7 @@ export class DataService {
   }
 
   getPPFMemo(cidNo: any) {
-    const url = `http://apps.ricb.bt:8080/ricbapi/api/ricb/ppfmemo?cidNo=${cidNo}`;
+    const url = `http://localhost:8080/ricb/ppfmemo?cidNo=${cidNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
@@ -543,7 +553,7 @@ export class DataService {
   }
 
   private apiUrl =
-    'http://192.168.0.205/RICB_LIVE_API/API/BG_Details/BG_status';
+    'http://efimo.ricb.bt/eFIMO/RICB_LIVE_API/API/BG_Details/BG_status';
   BG_StatusValidation(bgLAN: any): Observable<any> {
     const payload = { BG_LAN: bgLAN };
     const headers = new HttpHeaders({
@@ -554,7 +564,7 @@ export class DataService {
     return this.http.post(this.apiUrl, payload, { headers });
   }
 
-  private CreditApiUrl = 'http://192.168.0.205/RICB_LIVE_API/API/GET_SOA/SOA';
+  private CreditApiUrl = 'http://efimo.ricb.bt/eFIMO/RICB_LIVE_API/API/GET_SOA/SOA';
   LoanStatement(BS_LAN: any, fromDate: any, toDate: any): Observable<any> {
     const payload = {
       LAN: BS_LAN,
@@ -652,4 +662,7 @@ export class DataService {
         console.log(Response);
       });
   }
+
+
+
 }

@@ -90,6 +90,7 @@ export class LoginPage implements OnInit {
       this.dataService.userProfile(cidNo).subscribe((res:any) => {
         const response = res;
         localStorage.setItem("mobile", res[0].mobile)
+        localStorage.setItem("name", res[0].name)
         if(response.length > 0){
           this.authService.validateLogin(cidNo, password).subscribe((res:any) => {
             const response = res;

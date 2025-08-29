@@ -57,6 +57,10 @@ const routes: Routes = [
     loadChildren: () => import('./overseas-travel-insurance/overseas-travel-insurance.module').then( m => m.OverseasTravelInsurancePageModule)
   },
   {
+    path: 'create-new-customer',
+    loadChildren: () => import('./overseas-travel-insurance/create-new-customer/create-new-customer.module').then(m => m.CreateNewCustomerPageModule)
+  },
+  {
     path: 'motor-cp-renewal',
     loadChildren: () => import('./motor-cp-renewal/motor-cp-renewal.module').then( m => m.MotorCpRenewalPageModule)
   },

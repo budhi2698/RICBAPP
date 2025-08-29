@@ -197,29 +197,29 @@ export class ReportDetailsPage implements OnInit {
     //policyDetails
     policyDetails(policyNo:any, type:any){
       console.log(policyNo)
-      this.showDatePickerAlert(policyNo)
+      // this.showDatePickerAlert(policyNo)
 
-    // if(type === 'loanReportPdf'){
-    //   this.showDatePickerAlert(policyNo);
-    // } else if(type === 'gisReportPdf'){
-    //   const url = `${REPORT_URL}/gis-memo.php?cid=${this.cidNo}`;
-    //   this.emptyFlag = false;
-    //   this.pdfViewFlag = true;
-    //   this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
-    // } else if(type === 'ppfReportPdf'){
-    //   const url = `${REPORT_URL}/ppf-memo.php?cid=${this.cidNo}`;
-    //   this.emptyFlag = false;
-    //   this.pdfViewFlag = true;
-    //   this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
-    // } else if(type === 'generateLoanPDF'){
-    //   const fromDate = this.datePipe.transform(this.fromDate, 'yyyy-MM-dd');
-    //   const toDate = this.datePipe.transform(this.toDate, 'yyyy-MM-dd');
-    //   const url = `${REPORT_URL}/loanstatement.php?CREDIT_ID=${policyNo}&FROM_DATE=${fromDate}&TO_DATE=${toDate}`;
-    //   console.log(`url: ${url}`);
-    //   this.emptyFlag = false;
-    //   this.pdfViewFlag = true;
-    //   this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
-    // }
+    if(type === 'loanReportPdf'){
+      this.showDatePickerAlert(policyNo);
+    } else if(type === 'gisReportPdf'){
+      const url = `${REPORT_URL}/gis-memo.php?cid=${this.cidNo}`;
+      this.emptyFlag = false;
+      this.pdfViewFlag = true;
+      this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    } else if(type === 'ppfReportPdf'){
+      const url = `${REPORT_URL}/ppf-memo.php?cid=${this.cidNo}`;
+      this.emptyFlag = false;
+      this.pdfViewFlag = true;
+      this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    } else if(type === 'generateLoanPDF'){
+      const fromDate = this.datePipe.transform(this.fromDate, 'yyyy-MM-dd');
+      const toDate = this.datePipe.transform(this.toDate, 'yyyy-MM-dd');
+      const url = `${REPORT_URL}/loanstatement.php?CREDIT_ID=${policyNo}&FROM_DATE=${fromDate}&TO_DATE=${toDate}`;
+      console.log(`url: ${url}`);
+      this.emptyFlag = false;
+      this.pdfViewFlag = true;
+      this.pdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+    }
   }
 
   //showDatePickerAlert
@@ -283,7 +283,7 @@ export class ReportDetailsPage implements OnInit {
   formatDate(dateString: string): string {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const date = new Date(dateString);
-    
+
     const day = date.getDate().toString().padStart(2, '0');
     const month = months[date.getMonth()];
     const year = date.getFullYear();

@@ -26,9 +26,9 @@
               </ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.title.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.title.errors?.required">
             Title is required.
-          </span>
+          </span> -->
          <ion-item>
             <ion-label  class="ion-text-wrap">Full Name</ion-label>
             <ion-label class="ion-text-wrap" slot="end">{{user.name}}</ion-label>
@@ -40,9 +40,9 @@
               <ion-select-option  value="F">Female</ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.gender.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.gender.errors?.required">
             Gender is required.
-          </span>
+          </span> -->
           <ion-item>
             <ion-label>Marital Status</ion-label>
             <ion-select [(ngModel)]="marital" formControlName="marital">
@@ -51,16 +51,16 @@
               </ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.marital.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.marital.errors?.required">
             Marital Status is required.
-          </span>
+          </span> -->
           <ion-item>
             <ion-label position="floating" >Date of Birth</ion-label>
             <ion-input  [(ngModel)]="dob" formControlName="dob" name="dob" type="date" placeholder="Date/Month/Year" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.dob.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.dob.errors?.required">
             Date of Birth is required.
-          </span>
+          </span> -->
           <ion-item>
             <ion-label  class="ion-text-wrap">CID</ion-label>
             <ion-label class="ion-text-wrap" slot="end">{{user.cid}}</ion-label>
@@ -73,9 +73,9 @@
               </ion-select-option>
             </ion-select>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.contact_type.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.contact_type.errors?.required">
             Contact Type is required.
-          </span>
+          </span> -->
           <ion-item>
             <ion-label  class="ion-text-wrap">Mobile No.</ion-label>
             <ion-label class="ion-text-wrap" slot="end">{{user.mobile}}</ion-label>
@@ -88,17 +88,17 @@
             <ion-label position="floating" >Permanent Address</ion-label>
             <ion-input [(ngModel)]="perAddress" formControlName="perAddress"  name="perAddress" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.perAddress.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.perAddress.errors?.required">
             Permanent Address is required.
-          </span>
+          </span> -->
           <ion-item>
             <ion-label position="floating" >Present Address</ion-label>
             <ion-input [(ngModel)]="preAddress" formControlName="preAddress"  name="preAddress" type="text" required></ion-input>
           </ion-item>
-          <span class="error ion-padding" *ngIf="isSubmitted && errorControl.preAddress.errors?.required">
+          <!-- <span class="error ion-padding" *ngIf="isSubmitted && errorControl.preAddress.errors?.required">
             Present Address is required.
-          </span>   
-        </ion-list > 
+          </span>    -->
+        </ion-list >
       </ion-card-content>
       <ion-row>
         <ion-col>
