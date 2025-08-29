@@ -129,13 +129,29 @@ export class RuralLifeDetailAllPage implements OnInit {
           this.hideLoader();
           const response = res;
 
-          if (res && res.length > 0) {
+         if (res && res.length > 0) {
             const response = res[0];
             this.status = response.STATUS_CODE;
             this.policySerial = response.SERIAL_NO;
-            this.paidStatus = (this.status === 'D');
+
+            if (this.status === 'D') {
+              this.paidStatus = true;
+              this.payButton = false;
+            } else if (this.status === 'A') {
+              this.paidStatus = false;
+              this.payButton = false;
+              this.status = 'Info';
+              this.message = 'Payment has already been initiated by a walk-in client.';
+              this.css = 'alert-warning';
+               this.presentAlert();
+              this.back();
+            } else {
+              this.paidStatus = false;
+              this.payButton = true;
+            }
           } else {
             this.paidStatus = false;
+            this.payButton = true;
           }
         }),(() => {
           this.status = 'Error';

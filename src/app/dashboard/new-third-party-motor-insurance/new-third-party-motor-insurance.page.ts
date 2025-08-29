@@ -20,6 +20,13 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   isManufacturerModalOpen = false;
   manufacturerSearchTerm = '';
   customerCode='';
+  // Fuel type options for the select
+  fuelTypeOptions = [
+    { value: 'P', label: 'Petrol' },
+    { value: 'D', label: 'Diesel' },
+    { value: 'E', label: 'Electric' },
+    { value: 'C', label: 'CNG' }
+  ];
 
   // API Base URL
   private apiUrl = 'http://localhost:8080/api/mtp-policies';
@@ -164,14 +171,14 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   // Method to get registration prefix based on registration type
   getRegistrationPrefix(registrationType: string): string {
     switch(registrationType) {
-      case '1': return 'RBA-';
-      case '2': return 'BG-';
-      case '3': return 'RBP-';
-      case '4': return 'BP-';
-      case '5': return 'BT-';
-      case '6': return 'RBG-';
-      case '7': return '';
-      default: return '';
+      // case '1': return 'RBA-';
+      // case '2': return 'BG-';
+      // case '3': return 'RBP-';
+      // case '4': return 'BP-';
+      // case '5': return 'BT-';
+      // case '6': return 'RBG-';
+      // case '7': return '';
+      default: return 'BP-';
     }
   }
 
@@ -277,27 +284,75 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   }
 
   getCustomerDetails() {
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${this.bearerToken}`,
-      'Content-Type': 'application/json'
-    });
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${this.bearerToken}`,
+    'Content-Type': 'application/json'
+  });
 
-    this.http.get(`${this.apiUrlCustomer}/${this.cidNumber}`, { headers }).subscribe({
-      next: (response:any) => {
+  this.http.get(`${this.apiUrlCustomer}/${this.cidNumber}`, { headers }).subscribe({
+    next: (response: any) => {
+      console.log('Customer details:', response);
+
+      // Check if customer data is null
+      if (!response.response_data || response.response_data === null) {
+        this.customerFound = false;
+        this.showProposalForm = false;
+        this.customerData = null;
+        this.showCustomerNotFoundAlert();
+      } else {
         this.customerData = response.response_data;
         this.getCustomerCode(this.cidNumber);
         this.customerFound = true;
         this.showProposalForm = true;
-        console.log('Customer details:', response);
-      },
-      error: (error) => {
-        this.customerFound = false;
-        this.showProposalForm = false;
-        console.error('Error fetching customer details:', error);
-        this.customerData = null;
       }
-    });
-  }
+    },
+    error: (error) => {
+      this.customerFound = false;
+      this.showProposalForm = false;
+      console.error('Error fetching customer details:', error);
+      this.customerData = null;
+      this.showCustomerNotFoundAlert();
+    }
+  });
+}
+
+// Method to show alert when customer is not found
+async showCustomerNotFoundAlert() {
+  const alert = await this.alertController.create({
+    header: 'Customer Not Found',
+    message: 'RICB could not find customer data against your CID no. Please click OK to create new customer Profile with RICB',
+    buttons: [
+      {
+        text: 'Cancel',
+        role: 'cancel',
+        handler: () => {
+          console.log('User cancelled customer creation');
+        }
+      },
+      {
+        text: 'OK',
+        role: 'confirm',
+        handler: () => {
+          this.redirectToCustomerRegistration();
+        }
+      }
+    ]
+  });
+
+  await alert.present();
+}
+
+// Method to redirect to customer registration
+redirectToCustomerRegistration() {
+  // For Ionic app, you can use:
+  window.open('https://my.ricb.bt/', '_system'); // Opens in system browser
+
+  // Alternative for web app:
+  // window.location.href = 'https://my.ricb.bt/';
+
+  // Or if you want to open in new tab:
+  // window.open('https://my.ricb.bt/', '_blank');
+}
 
   getCustomerCode(cid:any){
     this.http.get(`${this.customerCodeSearch}/search?citizenId=${cid}`).subscribe((response:any)=>{
@@ -562,7 +617,7 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
       requestId: requestId,
       transactionId: transactionId,
       transactionDate: this.formatToDDMMYYYY(new Date().toISOString()),
-      remitterName: this.customerData.customer_name,
+      remitterName: localStorage.getItem('name'),
       remitterBank: 'CUSTOMER_BANK', // You might need to add this field to your form
       remitterMobileNo: this.customerData.contact,
       transactionStatus: 'SUCCESS',
@@ -688,6 +743,18 @@ formatToDDMMYYYY(dateString: string): string {
     }
   }
 
+  // Method called when fuel type is manually changed
+  onFuelTypeChange(event: any) {
+    this.vehicleData.fuelType = event.detail.value;
+    console.log('Fuel type changed to:', this.getFuelTypeDisplay(this.vehicleData.fuelType));
+  }
+
+  // Method to get display name for fuel type
+  getFuelTypeDisplay(fuelTypeCode: string): string {
+    const fuelType = this.fuelTypeOptions.find(option => option.value === fuelTypeCode);
+    return fuelType ? fuelType.label : 'Petrol';
+  }
+
   // Helper method to map vehicle category
   private mapVehicleCategory(vehicleType: string): number {
     // Map your vehicle types to categories (1-7)
@@ -761,21 +828,21 @@ formatToDDMMYYYY(dateString: string): string {
       requestId: paymentData.requestId || `REQ${Date.now()}`,
       transactionId: paymentData.transactionId,
       transactionDate: this.formatToDDMMYYYY(paymentData.transactionDate),
-      remitterName: paymentData.remitterName,
+      remitterName: localStorage.getItem('name'),
       remitterBank: paymentData.remitterBank,
-      remitterMobileNo: paymentData.remitterMobileNo,
+      remitterMobileNo: localStorage.getItem('mobile'),
       transactionStatus: paymentData.transactionStatus,
       dataSource: paymentData.dataSource || 'MyRICB',
       updatedDate: new Date().toISOString(),
-      remarks: 'Policy created via mobile application after successful paymentssssssssssssssss',
+      remarks: 'Policy created via mobile application after successful payment',
       remmiterAccountNo: paymentData.remitterAccountNo,
 
       // Policy specific fields
       underwritingYear: currentYear,
       productCode: 'MTP',
       customerCode: this.customerCode,
-      customerName: this.customerData.customer_name,
-      customerCid: this.cidNumber,
+      customerName:localStorage.getItem('name'),
+      customerCid: localStorage.getItem('cid'),
 
       // Policy dates (ISO format for LocalDateTime)
       policyStartDate: policyStartDate.toISOString(),
@@ -1149,6 +1216,60 @@ formatToDDMMYYYY(dateString: string): string {
 
       // Clear URL parameters
       window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
+
+  async onEngineNoChange() {
+    if (this.vehicleData.engineNo && this.vehicleData.engineNo.length > 0) {
+      await this.checkEnginePolicy(this.vehicleData.engineNo);
+    }
+  }
+
+  // Method to check if engine number has active policy
+  async checkEnginePolicy(engineNo: string) {
+    try {
+      const response: any = await this.http.get(
+      `http://localhost:8080/checkEnginePolicy/${engineNo}`
+      ).toPromise();
+
+      console.log('Policy check response:', response);
+
+      // If policy exists, show alert
+      if (response && response.length > 0) {
+        const policyNumbers = response.map((policy: any) => policy.policyNo).join(', ');
+        await this.showPolicyExistsAlert(policyNumbers);
+
+        // Optional: Clear the engine number or prevent form submission
+        this.vehicleData.engineNo = '';
+      }
+    } catch (error) {
+      console.error('Error checking engine policy:', error);
+    }
+  }
+
+  // Method to show alert when policy exists
+  async showPolicyExistsAlert(policyNumbers: string) {
+    const alert = await this.alertController.create({
+      header: 'Policy Already Active',
+      message: `The vehicle with this engine number is already insured against policy no. : ${policyNumbers}`,
+      buttons: [
+        {
+          text: 'OK',
+          role: 'confirm',
+          handler: () => {
+            console.log('User acknowledged existing policy');
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  // Optional: Method to validate on blur (when user leaves the field)
+  async validateEngineNumber() {
+    if (this.vehicleData.engineNo && this.vehicleData.engineNo.trim() !== '') {
+      await this.checkEnginePolicy(this.vehicleData.engineNo.trim());
     }
   }
 }

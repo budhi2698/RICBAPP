@@ -212,15 +212,17 @@
               <ion-col size="12" size-md="6">
                 <ion-item lines="none" class="info-item">
                   <ion-label position="stacked" color="medium">Fuel Type</ion-label>
-                  <ion-text class="info-text">{{
-                    vehicleData.fuelType === 'P'
-                    ? 'Petrol'
-                    : vehicleData.fuelType === 'D'
-                    ? 'Diesel'
-                    : vehicleData.fuelType === 'E'
-                    ? 'Electric'
-                    : vehicleData.fuelType || 'Petrol'
-                    }}</ion-text>
+                  <ion-select
+                    [(ngModel)]="vehicleData.fuelType"
+                    placeholder="Select fuel type"
+                    (ionChange)="onFuelTypeChange($event)"
+                    interface="popover">
+                    <ion-select-option
+                      *ngFor="let option of fuelTypeOptions"
+                      [value]="option.value">
+                      {{ option.label }}
+                    </ion-select-option>
+                  </ion-select>
                 </ion-item>
               </ion-col>
             </ion-row>
@@ -261,7 +263,7 @@
 
           <ion-item class="form-field">
             <ion-label position="stacked">Engine No</ion-label>
-            <ion-input [(ngModel)]="vehicleData.engineNo" type="text"></ion-input>
+            <ion-input [(ngModel)]="vehicleData.engineNo" type="text" (ionBlur)="validateEngineNumber()" (ionInput)="onEngineNoChange()"></ion-input>
           </ion-item>
 
           <ion-item class="form-field">
@@ -427,7 +429,7 @@
 
     <!-- Action Buttons -->
     <div class="action-buttons">
-      <ion-button expand="block" shape="round" (click)="calculatePremium()" class="calculate-btn">
+      <ion-button style="    color: white;" expand="block" shape="round" (click)="calculatePremium()" class="calculate-btn">
         <ion-icon name="calculator-outline" slot="start"></ion-icon>
         Calculate Premium
       </ion-button>
