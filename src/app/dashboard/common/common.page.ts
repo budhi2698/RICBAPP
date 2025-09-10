@@ -253,6 +253,7 @@ export class CommonPage implements OnInit {
     } if(type === 'deferred'){
       this.presentLoading();
       this.dataService.getDeferredAnnuity(this.cidNo).subscribe((response:any) => {
+        debugger
         console.log(response);
         this.policyNumbers = response;
         const res = response;
@@ -266,7 +267,7 @@ export class CommonPage implements OnInit {
         } else {
           let navigationExtras: NavigationExtras = {
             queryParams: {
-              param: this.policyNumbers,
+              param: JSON.stringify(this.policyNumbers),
               cid: this.cidNo,
               type: 'defferedpolicyno'
             }
