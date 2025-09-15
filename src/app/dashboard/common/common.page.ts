@@ -253,7 +253,6 @@ export class CommonPage implements OnInit {
     } if(type === 'deferred'){
       this.presentLoading();
       this.dataService.getDeferredAnnuity(this.cidNo).subscribe((response:any) => {
-        debugger
         console.log(response);
         this.policyNumbers = response;
         const res = response;

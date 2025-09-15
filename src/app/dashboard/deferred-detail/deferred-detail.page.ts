@@ -43,7 +43,6 @@ export class DeferredDetailPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    debugger
     this.route.queryParams.subscribe((params:any) => {
       this.policyNo = params.param;
       this.remitterCid = params.remitterCid;

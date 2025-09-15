@@ -66,7 +66,7 @@ export class RuralLifeDetailAllPage implements OnInit {
     paidStatus: boolean;
     customerData: any = null;
     subsidy_ind:any;
-    private apiUrl = 'http://localhost:8080/api/rli-policies';
+    private apiUrl = 'LocalApiUrl/api/rli-policies';
 
 
   setOpen(isOpen: boolean) {
@@ -258,7 +258,7 @@ export class RuralLifeDetailAllPage implements OnInit {
 
       // Call sendARRequest to get bank list (no need to register payment yet)
       const arResponse = await this.http.get<any>(
-        `http://localhost:8080/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
+        `LocalApiUrl/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
       ).toPromise();
 
       await loading.dismiss();

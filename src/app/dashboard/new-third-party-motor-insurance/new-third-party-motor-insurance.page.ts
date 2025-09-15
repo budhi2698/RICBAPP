@@ -29,10 +29,10 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   ];
 
   // API Base URL
-  private apiUrl = 'http://localhost:8080/api/mtp-policies';
+  private apiUrl = 'LocalApiUrl/api/mtp-policies';
   private apiUrlCustomer = 'http://ccdb.ricb.bt/api/getcustomerdetails';
   private bearerToken = 'ZJXS2TnhIosLeUeZI7rN2vcu3j3Tz2MMqlytKIwnxSaPkOnMf7PB0FwPhMG8ATgv';
-  private customerCodeSearch = 'http://localhost:8080/api/customer'
+  private customerCodeSearch = 'LocalApiUrl/api/customer'
 
 
   constructor(
@@ -56,7 +56,7 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   }
 
   fetchRegistrationTypes() {
-    this.http.get<any[]>('http://localhost:8080/registrationType').subscribe({
+    this.http.get<any[]>('LocalApiUrl/registrationType').subscribe({
       next: (data) => {
         this.registrationTypes = data;
         console.log(this.registrationTypes)
@@ -68,14 +68,14 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   }
 
   fetchVehicleTypes() {
-    this.http.get<any[]>('http://localhost:8080/vehicleType').subscribe({
+    this.http.get<any[]>('LocalApiUrl/vehicleType').subscribe({
       next: (data) => this.vehicleTypes = data,
       error: (err) => console.error('Error loading vehicle types', err)
     });
   }
 
   fetchManufacturers() {
-    this.http.get<any[]>('http://localhost:8080/vehicleModel').subscribe({
+    this.http.get<any[]>('LocalApiUrl/vehicleModel').subscribe({
       next: (data) => {
         this.vehicleModels = data;
         // Get unique manufacturers
@@ -1138,7 +1138,7 @@ formatToDDMMYYYY(dateString: string): string {
 
       // Call sendARRequest to get bank list (no need to register payment yet)
       const arResponse = await this.http.get<any>(
-        `http://localhost:8080/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
+        `LocalApiUrl/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
       ).toPromise();
 
       await loading.dismiss();
@@ -1229,7 +1229,7 @@ formatToDDMMYYYY(dateString: string): string {
   async checkEnginePolicy(engineNo: string) {
     try {
       const response: any = await this.http.get(
-      `http://localhost:8080/checkEnginePolicy/${engineNo}`
+      `LocalApiUrl/checkEnginePolicy/${engineNo}`
       ).toPromise();
 
       console.log('Policy check response:', response);

@@ -558,7 +558,6 @@ policyNo:any;
     );
     console.log("paymentData" + paymentData);
     if (debitAuthCode === '00') {
-      debugger;
       console.log('success')
       this.status = 'Success';
       this.message =
@@ -747,7 +746,6 @@ policyNo:any;
 }
 
   insertPaymentTransaction(paymentData: any){
-    debugger;
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
@@ -769,7 +767,7 @@ policyNo:any;
       mobileNo: paymentData.mobileNo
     };
 
-    return this.http.post<any>('http://localhost:8080/insertPaymentTrans', payload, { headers })
+    return this.http.post<any>('LocalApiUrl/insertPaymentTrans', payload, { headers })
   }
 
   accountMTP
@@ -892,7 +890,7 @@ policyNo:any;
       // Make the POST request with the request body
       const paymentRecordResponse = await this.http
         .post<any>(
-          'http://localhost:8080/insurance/insertLifePayment',
+          'LocalApiUrl/insurance/insertLifePayment',
           lifePaymentRequestBody
         )
         .toPromise();
@@ -923,7 +921,7 @@ this.accountMTP = this.paymentForm.get('accountNo').value;
 
       // Second: Call the MTP policy creation API
       const response = await this.http
-        .post<any>('http://localhost:8080/api/mtp-policies', finalPolicyData)
+        .post<any>('LocalApiUrl/api/mtp-policies', finalPolicyData)
         .toPromise();
 
       await loading.dismiss();

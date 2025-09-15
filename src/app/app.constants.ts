@@ -9,7 +9,7 @@
 
  export const API_URL = 'http://localhost:8080/ricb';
  export const LocalApiUrl = 'http://localhost:8080';
- export const REPORT_URL = 'http://apps.ricb.bt/san/report';
+ export const REPORT_URL = 'http://apps.ricb.bt/san/report'; 
 // export const API_URL = 'http://localhost:8080';
 //  export const REPORT_URL = 'https://localhost:8080';
 //  jdbc:oracle:thin:@192.168.0.119:1521
