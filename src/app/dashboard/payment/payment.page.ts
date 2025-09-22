@@ -13,6 +13,7 @@ import { PolicyReqDto } from 'src/app/core/DTIModel';
 import { DataService } from 'src/app/core/data.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { LocalApiUrl } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-payment',
@@ -767,7 +768,7 @@ policyNo:any;
       mobileNo: paymentData.mobileNo
     };
 
-    return this.http.post<any>('LocalApiUrl/insertPaymentTrans', payload, { headers })
+    return this.http.post<any>(`${LocalApiUrl}/insertPaymentTrans`, payload, { headers })
   }
 
   accountMTP
@@ -890,7 +891,7 @@ policyNo:any;
       // Make the POST request with the request body
       const paymentRecordResponse = await this.http
         .post<any>(
-          'LocalApiUrl/insurance/insertLifePayment',
+          `${LocalApiUrl}/insurance/insertLifePayment`,
           lifePaymentRequestBody
         )
         .toPromise();
@@ -921,7 +922,7 @@ this.accountMTP = this.paymentForm.get('accountNo').value;
 
       // Second: Call the MTP policy creation API
       const response = await this.http
-        .post<any>('LocalApiUrl/api/mtp-policies', finalPolicyData)
+        .post<any>(`${LocalApiUrl}/api/mtp-policies`, finalPolicyData)
         .toPromise();
 
       await loading.dismiss();

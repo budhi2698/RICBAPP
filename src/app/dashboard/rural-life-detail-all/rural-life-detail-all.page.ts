@@ -7,7 +7,7 @@ import { AlertController, LoadingController, ModalController, NavController, Pop
 import { PopoverPage } from 'src/app/component/popover/popover.page';
 import { DataService } from 'src/app/core/data.service';
 import { RuralLifeMembersPage } from '../rural-life-members/rural-life-members.page';
-import { REPORT_URL } from 'src/app/app.constants';
+import { LocalApiUrl, REPORT_URL } from 'src/app/app.constants';
 import { PDFGenerator } from '@ionic-native/pdf-generator/ngx';
 
 @Component({
@@ -66,7 +66,7 @@ export class RuralLifeDetailAllPage implements OnInit {
     paidStatus: boolean;
     customerData: any = null;
     subsidy_ind:any;
-    private apiUrl = 'LocalApiUrl/api/rli-policies';
+    private apiUrl = `${LocalApiUrl}/api/rli-policies`;
 
 
   setOpen(isOpen: boolean) {
@@ -258,7 +258,7 @@ export class RuralLifeDetailAllPage implements OnInit {
 
       // Call sendARRequest to get bank list (no need to register payment yet)
       const arResponse = await this.http.get<any>(
-        `LocalApiUrl/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
+        `${LocalApiUrl}/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
       ).toPromise();
 
       await loading.dismiss();

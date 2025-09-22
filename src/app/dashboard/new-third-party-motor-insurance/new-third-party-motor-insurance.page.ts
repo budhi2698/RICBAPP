@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { PopoverController, AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { PopoverPage } from 'src/app/component/popover/popover.page';
 import { Router, NavigationExtras } from '@angular/router';
+import { LocalApiUrl } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-new-third-party-motor-insurance',
@@ -29,10 +30,10 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   ];
 
   // API Base URL
-  private apiUrl = 'LocalApiUrl/api/mtp-policies';
+  private apiUrl = `${LocalApiUrl}/api/mtp-policies`;
   private apiUrlCustomer = 'http://ccdb.ricb.bt/api/getcustomerdetails';
   private bearerToken = 'ZJXS2TnhIosLeUeZI7rN2vcu3j3Tz2MMqlytKIwnxSaPkOnMf7PB0FwPhMG8ATgv';
-  private customerCodeSearch = 'LocalApiUrl/api/customer'
+  private customerCodeSearch = `${LocalApiUrl}api/customer`
 
 
   constructor(
@@ -56,7 +57,7 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   }
 
   fetchRegistrationTypes() {
-    this.http.get<any[]>('LocalApiUrl/registrationType').subscribe({
+    this.http.get<any[]>(`${LocalApiUrl}/registrationType`).subscribe({
       next: (data) => {
         this.registrationTypes = data;
         console.log(this.registrationTypes)
@@ -68,14 +69,14 @@ export class NewThirdPartyMotorInsurancePage implements OnInit {
   }
 
   fetchVehicleTypes() {
-    this.http.get<any[]>('LocalApiUrl/vehicleType').subscribe({
+    this.http.get<any[]>(`${LocalApiUrl}/vehicleType`).subscribe({
       next: (data) => this.vehicleTypes = data,
       error: (err) => console.error('Error loading vehicle types', err)
     });
   }
 
   fetchManufacturers() {
-    this.http.get<any[]>('LocalApiUrl/vehicleModel').subscribe({
+    this.http.get<any[]>(`${LocalApiUrl}/vehicleModel`).subscribe({
       next: (data) => {
         this.vehicleModels = data;
         // Get unique manufacturers
@@ -1138,7 +1139,7 @@ formatToDDMMYYYY(dateString: string): string {
 
       // Call sendARRequest to get bank list (no need to register payment yet)
       const arResponse = await this.http.get<any>(
-        `LocalApiUrl/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
+        `${LocalApiUrl}/paymentrequest?messagetype=AR&amount=1&email=feedback@ricb.bt`
       ).toPromise();
 
       await loading.dismiss();
@@ -1229,7 +1230,7 @@ formatToDDMMYYYY(dateString: string): string {
   async checkEnginePolicy(engineNo: string) {
     try {
       const response: any = await this.http.get(
-      `LocalApiUrl/checkEnginePolicy/${engineNo}`
+      `${LocalApiUrl}/checkEnginePolicy/${engineNo}`
       ).toPromise();
 
       console.log('Policy check response:', response);

@@ -372,7 +372,7 @@ export class DataService {
     orderNo: any,
     remitterCid: any
   ) {
-    const url = `LocalApiUrl/insurance/insertLifePayment`;
+    const url = `${LocalApiUrl}/insurance/insertLifePayment`;
 
     const requestBody = {
       cidNo: cidNo,
@@ -391,12 +391,12 @@ export class DataService {
   }
 
   insertIntoTransactionTable(payload: any) {
-    const url = `LocalApiUrl/api/payments/transactions`;
+    const url = `${LocalApiUrl}/api/payments/transactions`;
     return this.http.post(url, payload, this.httpOptions);
   }
 
   insertRHI(payload) {
-    const url = `LocalApiUrl/api/RHI/insert`;
+    const url = `${LocalApiUrl}/api/RHI/insert`;
     return this.http.post(url, payload, this.httpOptions);
   }
   // postPayment(cidNo: string, customerName: any, departmentCode: any, policyNo: any, amountToPay: any, orderNo: any, remitterCid: any) {
@@ -419,7 +419,7 @@ export class DataService {
     this.paymentRequest.email = 'feedback@ricb.bt';
     const request = JSON.stringify(this.paymentRequest);
 
-    const url = `LocalApiUrl/paymentrequest?messagetype=AR&amount=${this.paymentRequest.amount}&email=feedback@ricb.bt`;
+    const url = `${LocalApiUrl}/paymentrequest?messagetype=AR&amount=${this.paymentRequest.amount}&email=feedback@ricb.bt`;
     const requestUrl = encodeURI(url);
 
     return (
@@ -431,19 +431,19 @@ export class DataService {
 
   sendAERequest(transactionId: any, bankId: any, accountNo: any) {
     console.log(transactionId, bankId, accountNo);
-    const url = `LocalApiUrl/accountenq?messagetype=AE&benf_TxnId=${transactionId}&bfs_remitterBankId=${bankId}&bfs_remitterAccNo=${accountNo}`;
+    const url = `${LocalApiUrl}/accountenq?messagetype=AE&benf_TxnId=${transactionId}&bfs_remitterBankId=${bankId}&bfs_remitterAccNo=${accountNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
 
   sendDRRequest(transactionId: any, otp: any) {
-    const url = `LocalApiUrl/finalPaymentRequest?messagetype=DR&benf_TxnId=${transactionId}&bfs_remitterOtp=${otp}`;
+    const url = `${LocalApiUrl}/finalPaymentRequest?messagetype=DR&benf_TxnId=${transactionId}&bfs_remitterOtp=${otp}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
 
   getPPFMemo(cidNo: any) {
-    const url = `LocalApiUrl/ricb/ppfmemo?cidNo=${cidNo}`;
+    const url = `${LocalApiUrl}/ricb/ppfmemo?cidNo=${cidNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
@@ -461,26 +461,26 @@ export class DataService {
     debitAuthCode: any,
     orderNo: any
   ) {
-    const url = `LocalApiUrl/insurance/updatePaymentFinal?txnId=${transactionId}&remitterBank==${bankId}&accNo=${accountNo}&authCode=${debitAuthCode}&orderNo=${orderNo}`;
+    const url = `${LocalApiUrl}/insurance/updatePaymentFinal?txnId=${transactionId}&remitterBank==${bankId}&accNo=${accountNo}&authCode=${debitAuthCode}&orderNo=${orderNo}`;
     const requestUrl = encodeURI(url);
     return this.http.get(requestUrl, {});
   }
 
   getAllDzongkhag() {
     return this.http.get(
-      `LocalApiUrl/ricb/getAllDzongkhags`,
+      `${LocalApiUrl}/ricb/getAllDzongkhags`,
       this.httpOptions
     );
   }
   getGewogById(id: any) {
     return this.http.get(
-      `LocalApiUrl/ricb/getGewogsUnderDzongkhags?dzoCode=${id}`,
+      `${LocalApiUrl}/ricb/getGewogsUnderDzongkhags?dzoCode=${id}`,
       this.httpOptions
     );
   }
   getRuralHousingDetails(cid: any) {
     return this.http.get(
-      `LocalApiUrl/ricb/getHousingDetailsAgainstCID?cidNo=${cid}`,
+      `${LocalApiUrl}/ricb/getHousingDetailsAgainstCID?cidNo=${cid}`,
       this.httpOptions
     );
   }
@@ -529,7 +529,7 @@ export class DataService {
 
   getNyekorDetailsUsingTpnNo(cidNo: any) {
     return this.http.get(
-      `LocalApiUrl/getUserDetailsAgainstTpn?cidNo=${cidNo}`
+      `${LocalApiUrl}/getUserDetailsAgainstTpn?cidNo=${cidNo}`
     );
   }
 
@@ -545,7 +545,7 @@ export class DataService {
     formData.append('body', body);
     formData.append('attachment', attachment, 'report.pdf');
 
-    return this.http.post(`LocalApiUrl/sendEmail`, formData);
+    return this.http.post(`${LocalApiUrl}/sendEmail`, formData);
   }
 
   updateBusinessProfileUpdate(formData: any) {
@@ -621,7 +621,7 @@ export class DataService {
       Relation: 'Relation',
     };
     this.http
-      .post(`LocalApiUrl/report/nyekorCertificate`, Data)
+      .post(`${LocalApiUrl}/report/nyekorCertificate`, Data)
       .subscribe((Response) => {
         console.log(Response);
       });
